@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZÁVOJ — simulace společnosti před závojem nevědomosti</title>
+<meta name="description" content="Rawlsův myšlenkový experiment pro seminář: třída nejdřív schválí pravidla společnosti, pak se studenti rodí do náhodných pozic. Podíly podle reálných českých dat.">
+<meta name="theme-color" content="#0a0812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0812'/%3E%3Crect x='4' y='3' width='8' height='2' fill='%23c9a227'/%3E%3Crect x='3' y='5' width='10' height='6' fill='%23c9a227'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%230a0812'/%3E%3Crect x='9' y='7' width='2' height='1' fill='%230a0812'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      ZÁVOJ
+      <small id="brand-sub">simulace společnosti</small>
+    </div>
+    <nav class="steps" id="steps" aria-label="Fáze">
+      <button class="step" data-go="ustava">01 ÚSTAVA</button>
+      <button class="step" data-go="porod">02 POROD</button>
+      <button class="step" data-go="tabule">03 TABULE</button>
+      <button class="step" data-go="rozprava">04 ROZPRAVA</button>
+    </nav>
+    <button class="icon-btn" id="sound-btn" aria-pressed="false" title="Zvuk">ZVUK: VYP</button>
+  </header>
+
+  <main>
+    <!-- ============ TITUL ============ -->
+    <section class="screen" id="s-title" data-stage="title">
+      <div class="title-hero">
+        <div class="banner">
+          <canvas id="banner" width="960" height="220" role="img"
+            aria-label="Pixelartový obrazec: noční obloha, opona a siluety lidí, kteří čekají před závojem."></canvas>
+        </div>
+        <div>
+          <span class="eyebrow">RAWLSŮV EXPERIMENT · ZÁVOJ NEVĚDOMOSTI</span>
+          <h1>ZÁVOJ</h1>
+          <p class="lede" style="margin-top:18px">
+            Patnáct lidí se narodí do společnosti, kterou si nejdřív sami vymyslí.
+            Pravidla schválíte <b>před</b> losem. Kým budete, se dozvíte <b>po</b> něm.
+          </p>
+        </div>
+        <div class="veil-note">
+          <canvas id="veil-ico" width="36" height="36" aria-hidden="true"></canvas>
+          <p>
+            Rawlsův test spravedlnosti: pravidla jsou spravedlivá, když by je přijal
+            i ten, kdo skončí nejhůř. Když nevíte, kým budete, přestanete hájit
+            jen svoje vlastní místo.
+          </p>
+        </div>
+        <div class="title-actions">
+          <button class="btn btn--primary" id="start-btn">▶ NOVÁ HRA</button>
+          <button class="btn" id="resume-btn" hidden>POKRAČOVAT</button>
+          <span class="faint" style="font-size:13px">Bez přihlášení · bez serveru · data o studentech se nikam neposílají</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ÚSTAVA ============ -->
+    <section class="screen" id="s-ustava" data-stage="ustava">
+      <div class="screen-head">
+        <span class="eyebrow">FÁZE 1 — PŘED NAROZENÍM</span>
+        <h2>Dohodněte pravidla. Nikdo neví, kým bude.</h2>
+        <p>
+          Sedm rozhodnutí. U každého platí: <b>nevnucujete pravidlo sobě, ale všem,
+          kteří se teprve narodí.</b> Až je schválíte, los rozhodne, kdo z vás kým bude.
+        </p>
+      </div>
+      <div class="const-layout">
+        <div class="rules" id="rules"></div>
+        <aside class="const-side">
+          <div class="panel">
+            <h3>Profil společnosti</h3>
+            <p class="faint" style="font-size:12px;margin:6px 0 12px">Co vaše volby dělají se společností.</p>
+            <div class="meters" id="meters"></div>
+            <div class="hr"></div>
+            <div class="code-box" id="const-code">-------</div>
+            <p class="faint" style="font-size:12px;margin-top:10px">Kód ústavy. Zapíše se do adresy i do QR kódů.</p>
+            <div class="hr"></div>
+            <label class="field-label" for="n-students">Počet míst v semináři</label>
+            <input class="field" type="number" id="n-students" min="3" max="60" step="1" value="15" inputmode="numeric">
+            <p class="faint" style="font-size:12px;margin-top:6px">Podíly se přepočítají na tento počet.</p>
+          </div>
+          <div class="panel">
+            <h3>Rychlý start</h3>
+            <p class="faint" style="font-size:12px;margin:6px 0 10px">Nebo začněte z hotového modelu a upravte, co chcete.</p>
+            <div class="opts" id="presets"></div>
+          </div>
+          <button class="btn btn--primary btn--wide" id="seal-btn" disabled>
+            UZAVŘÍT ÚSTAVU →
+          </button>
+          <p class="faint center" style="font-size:12px" id="seal-hint">Vyberte všech 7 pravidel.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ POROD ============ -->
+    <section class="screen" id="s-porod" data-stage="porod">
+      <div class="screen-head">
+        <span class="eyebrow">FÁZE 2 — POROD</span>
+        <h2>Naskenuj si svůj život.</h2>
+        <p>
+          Každý ať si vezme jeden kód — je jedno který, pořadí je náhodné.
+          Kdo nemá telefon, sedí s někým. Jeden kód je „bonusový“ pro opozdilce.
+        </p>
+      </div>
+      <div class="birth-bar">
+        <label for="base-url">ADRESA APLIKACE</label>
+        <input type="url" id="base-url" spellcheck="false" placeholder="https://uzivatel.github.io/zavoj/">
+        <button class="btn btn--small" id="use-current">POUŽÍT TUTO STRÁNKU</button>
+      </div>
+      <div class="qr-grid" id="qr-grid"></div>
+      <div class="qr-legend">
+        <span>◼ 15 míst = 15 kódů</span>
+        <span>◼ pořadí je náhodné</span>
+        <span>◼ funguje i bez internetu v mobilu, stačí signál při načtení</span>
+      </div>
+      <div class="hr"></div>
+      <div class="board-actions">
+        <button class="btn btn--primary" id="to-board">POKRAČOVAT NA TABULI →</button>
+        <button class="btn btn--ghost btn--small" id="print-qr">VYTISKNOUT KÓDY</button>
+        <span class="faint" id="code-readout" style="font-size:12px"></span>
+      </div>
+    </section>
+
+    <!-- ============ TABULE ============ -->
+    <section class="screen" id="s-tabule" data-stage="tabule">
+      <div class="screen-head">
+        <span class="eyebrow">FÁZE 3 — PO NAROZENÍ</span>
+        <h2>Nikdo si nevybral, kým se narodí.</h2>
+        <p>
+          Odhalujte postupně a nechte třídu hádat. Nebo odhalte všechno naráz —
+          stejně jako realita, i tahle tabule je hotová dřív, než se na ni podíváte.
+        </p>
+      </div>
+      <div class="board-actions">
+        <button class="btn btn--primary" id="reveal-one">ODHALIT DALŠÍ</button>
+        <button class="btn" id="reveal-all">ODHALIT VŠECHNO</button>
+        <button class="btn btn--ghost btn--small" id="to-debate">NA ROZPRAVU →</button>
+        <span class="faint" id="reveal-count" style="font-size:12px"></span>
+      </div>
+      <div class="board-grid" id="board-grid"></div>
+    </section>
+
+    <!-- ============ ROZPRAVA ============ -->
+    <section class="screen" id="s-rozprava" data-stage="rozprava">
+      <div class="screen-head">
+        <span class="eyebrow">FÁZE 4 — ROZPRAVA</span>
+        <h2>Změnili byste teď pravidla?</h2>
+        <p>
+          Tohle je jádro experimentu. Pravidla se vám líbila, dokud jste nevěděli,
+          kým budete. Teď to víte.
+        </p>
+      </div>
+      <div class="stats-strip" id="stats"></div>
+      <div id="contrast"></div>
+      <div class="hr"></div>
+      <h3 style="margin-bottom:12px">CELÁ POPULACE</h3>
+      <div class="table-wrap" id="table-wrap"></div>
+      <div class="hr"></div>
+      <h3 style="margin-bottom:12px">OTÁZKY DO ROZPRAVY</h3>
+      <ol class="q-list" id="questions"></ol>
+      <div class="hr"></div>
+      <h3 style="margin-bottom:12px">ODKUD JSOU TA ČÍSLA</h3>
+      <div class="sources" id="sources"></div>
+      <div class="hr"></div>
+      <div class="board-actions">
+        <button class="btn" id="export-csv">STÁHNOUT CSV</button>
+        <button class="btn btn--ghost" id="new-game">NOVÁ HRA</button>
+        <span class="faint" style="font-size:12px" id="version"></span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<noscript>
+  <div style="padding:24px;color:#e9e5d6;font-family:sans-serif">
+    Aplikace potřebuje zapnutý JavaScript. Bez něj se populace nedá spočítat.
+  </div>
+</noscript>
+
+<script src="assets/js/rng.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/constitution.js"></script>
+<script src="assets/js/outcomes.js"></script>
+<script src="assets/js/life.js"></script>
+<script src="assets/js/pixel.js"></script>
+<script src="assets/js/qr.js"></script>
+<script src="assets/js/screen.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>ZÁVOJ — test sprítů</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  body { padding: 24px; }
+  h1 { font-size: 16px; margin-bottom: 18px; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; align-items: flex-end; }
+  .cell { text-align: center; font-family: var(--px); font-size: 7px; color: #a49fae; }
+  .cell canvas { display: block; margin: 0 auto 6px; image-rendering: pixelated; border: 1px solid #2b2440; }
+  .err { color: #c05a48; font-family: monospace; }
+</style>
+</head>
+<body>
+<h1>TEST: ikony, portréty, úvodní scéna</h1>
+<div id="errors" class="err"></div>
+<h2 style="font-size:11px;margin:16px 0 10px">IKONY (4×)</h2>
+<div class="row" id="icons"></div>
+<h2 style="font-size:11px;margin:16px 0 10px">PORTÉTY: 6 oblečení × 4 vlasy</h2>
+<div class="row" id="portraits"></div>
+<h2 style="font-size:11px;margin:16px 0 10px">PORTÉTY: varianty vzhledu</h2>
+<div class="row" id="variants"></div>
+<h2 style="font-size:11px;margin:16px 0 10px">ÚVODNÍ SCÉNA</h2>
+<canvas id="scene" width="960" height="220" style="width:100%;image-rendering:pixelated;border:2px solid #2b2440"></canvas>
+<script src="assets/js/pixel.js"></script>
+<script>
+(function () {
+  var Z = window.ZAVOJ;
+  var errs = [];
+
+  /* kontrola délek řádků */
+  function check(name, rows, w) {
+    rows.forEach(function (r, i) {
+      if (r.length !== w) errs.push(name + ' řádek ' + i + ' má ' + r.length + ' znaků (čekáno ' + w + ')');
+    });
+  }
+  var S = Z.pixel._sprites;
+  check('head', S.head, 20);
+  check('face', S.face, 20);
+  check('glasses', S.glasses, 20);
+  Z.pixel.hairs.forEach(function (h, i) { check('hair' + i, h, 20); });
+  Z.pixel.clothes.forEach(function (c, i) { check('cloth' + i, c, 20); });
+
+  var names = ['male','female','coin','ladder','heart','sparkle','house','book','family','sib','passport','shield','scale','crown','die','hourglass','veil','star','arrow','check','cross','person','globe','wallet','flame'];
+  var ic = document.getElementById('icons');
+  names.forEach(function (n) {
+    var d = document.createElement('div');
+    d.className = 'cell';
+    d.appendChild(Z.pixel.icon(n, '#e8c96a', '#9c7b1e', 4));
+    var t = document.createElement('div');
+    t.textContent = n;
+    d.appendChild(t);
+    ic.appendChild(d);
+  });
+
+  var pc = document.getElementById('portraits');
+  Z.pixel.clothes.forEach(function (c, ci) {
+    [0, 1, 2, 3].forEach(function (hi) {
+      var d = document.createElement('div');
+      d.className = 'cell';
+      d.appendChild(Z.pixel.portrait({ cloth: ci, hair: hi, hairColor: hi % 4, skin: 0, glasses: false }, 5));
+      var t = document.createElement('div');
+      t.textContent = 'o' + ci + ' v' + hi;
+      d.appendChild(t);
+      pc.appendChild(d);
+    });
+  });
+
+  var vc = document.getElementById('variants');
+  var variants = [
+    { cloth: 0, hair: 0, hairColor: 0, skin: 2, glasses: false },
+    { cloth: 1, hair: 3, hairColor: 1, skin: 1, glasses: false },
+    { cloth: 2, hair: 1, hairColor: 2, skin: 0, glasses: true },
+    { cloth: 3, hair: 2, hairColor: 3, skin: 1, glasses: false },
+    { cloth: 4, hair: 0, hairColor: 1, skin: 0, glasses: false },
+    { cloth: 5, hair: 3, hairColor: 0, skin: 2, glasses: true },
+    { cloth: 2, hair: 1, hairColor: 3, skin: 0, glasses: false, sparkle: 2 },
+    { cloth: 0, hair: 2, hairColor: 2, skin: 1, glasses: false, sparkle: 1 }
+  ];
+  variants.forEach(function (v, i) {
+    var d = document.createElement('div');
+    d.className = 'cell';
+    d.appendChild(Z.pixel.portrait(v, 7));
+    var t = document.createElement('div');
+    t.textContent = 'mix ' + i;
+    d.appendChild(t);
+    vc.appendChild(d);
+  });
+
+  var scene = document.getElementById('scene');
+  Z.pixel.titleScene(scene, 0);
+
+  if (errs.length) document.getElementById('errors').textContent = errs.join(' | ');
+  else document.getElementById('errors').textContent = 'Všechny sprity mají správnou šířku.';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# editory
+.vscode/
+.idea/
+*.swp
+
+# dočasné soubory a náhledy
+*.tmp
+*.log
+__pycache__/
