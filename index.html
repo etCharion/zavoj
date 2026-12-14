@@ -2,146 +2,155 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZÁVOJ</title>
-<meta name="description" content="Rawlsův závoj nevědomosti pro seminář: třída schválí pravidla, pak se studenti narodí do náhodných pozic. Data podle ČSÚ.">
+<meta name="description" content="Rawlsův závoj nevědomosti pro seminář: třída se narodí do náhodných pozic a na kartě V ČR zjistí, jaké šance z toho v Česku plynou. Data podle ČSÚ.">
 <meta name="theme-color" content="#0a0812">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0812'/%3E%3Crect x='4' y='3' width='8' height='2' fill='%23c9a227'/%3E%3Crect x='3' y='5' width='10' height='6' fill='%23c9a227'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%230a0812'/%3E%3Crect x='9' y='7' width='2' height='1' fill='%230a0812'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
-<body>
+<body class="view-tabule">
 
 <div id="app">
   <header class="topbar">
-    <div class="brand">
-      ZÁVOJ
-      <small id="brand-sub"></small>
-    </div>
-    <nav class="steps" id="steps" aria-label="Fáze">
-      <button class="step" data-go="ustava">01 ÚSTAVA</button>
-      <button class="step" data-go="porod">02 POROD</button>
-      <button class="step" data-go="tabule">03 TABULE</button>
-      <button class="step" data-go="rozprava">04 ROZPRAVA</button>
+    <div class="brand">ZÁVOJ<small id="brand-sub"></small></div>
+
+    <nav class="steps" id="steps" aria-label="Obrazovky">
+      <button type="button" class="step" data-screen="tabule">TABULE</button>
+      <button type="button" class="step" data-screen="porod">NAROZENÍ</button>
+      <button type="button" class="step" data-screen="vcr">V ČR</button>
     </nav>
-    <button class="icon-btn" id="sound-btn" aria-pressed="false" title="Zvuk">ZVUK: VYP</button>
+
+    <button type="button" class="icon-btn" id="sound-btn" aria-pressed="false">ZVUK: VYP</button>
   </header>
 
   <main>
-    <!-- ============ TITUL ============ -->
-    <section class="screen" id="s-title" data-stage="title">
-      <div class="title-hero">
-        <div class="banner">
-          <canvas id="banner" width="960" height="220" role="img"
-            aria-label="Noční obloha, opona a siluety lidí, kteří čekají před závojem."></canvas>
+    <!-- ============ TABULE ============ -->
+    <section class="screen screen--wide" id="s-tabule" data-screen="tabule">
+      <div class="board-bar">
+        <div class="board-actions">
+          <button class="btn btn--primary" id="reveal-one" type="button">ODHALIT DALŠÍ</button>
+          <button class="btn" id="reveal-all" type="button">ODHALIT VŠECHNO</button>
+          <button class="btn btn--ghost btn--small" id="print-qr" type="button">TISK QR</button>
+          <button class="btn btn--ghost btn--small" id="new-game" type="button">NOVÁ HRA</button>
+          <span class="count" id="reveal-count"></span>
         </div>
-        <div>
-          <span class="eyebrow">RAWLSŮV EXPERIMENT</span>
-          <h1>ZÁVOJ</h1>
-          <p class="lede">Pravidla schválíte před losem. Kým budete, zjistíte po něm.</p>
-        </div>
-        <div class="title-actions">
-          <button class="btn btn--primary" id="start-btn">▶ NOVÁ HRA</button>
-          <button class="btn" id="resume-btn" hidden>POKRAČOVAT</button>
+        <div class="board-size">
+          <label for="n-slider">POČET POSTAV</label>
+          <input type="range" id="n-slider" min="3" max="60" step="1" value="15">
+          <output id="n-out" for="n-slider">15</output>
         </div>
       </div>
-    </section>
 
-    <!-- ============ ÚSTAVA ============ -->
-    <section class="screen" id="s-ustava" data-stage="ustava">
-      <div class="screen-head">
-        <h2>Dohodněte pravidla</h2>
-      </div>
-      <div class="const-layout">
-        <div class="rules" id="rules"></div>
-        <aside class="const-side">
-          <div class="panel">
-            <h3>Profil společnosti</h3>
-            <div class="meters" id="meters"></div>
-            <div class="hr"></div>
-            <div class="code-box" id="const-code">-------</div>
-            <div class="hr"></div>
-            <label class="field-label" for="n-students">Počet míst</label>
-            <input class="field" type="number" id="n-students" min="3" max="60" step="1" value="15" inputmode="numeric">
-          </div>
-          <div class="panel">
-            <h3>Rychlý start</h3>
-            <div class="opts" id="presets"></div>
-          </div>
-          <button class="btn btn--primary btn--wide" id="seal-btn" disabled>
-            UZAVŘÍT ÚSTAVU →
-          </button>
-          <p class="faint center seal-hint" id="seal-hint">Vyberte všech 7.</p>
-        </aside>
-      </div>
+      <p class="board-hint" id="board-hint"></p>
+
+      <div class="board-grid" id="board-grid"></div>
+
+      <p class="board-note">
+        Klikni na kartu a odhalíš ji. Odhalenou postavu klikni znovu a zvětší se na celou obrazovku.
+      </p>
     </section>
 
     <!-- ============ POROD ============ -->
-    <section class="screen" id="s-porod" data-stage="porod">
-      <div class="screen-head">
-        <h2>Naskenuj si svůj život</h2>
-      </div>
-      <div class="birth-bar">
-        <label for="base-url">ADRESA</label>
-        <input type="url" id="base-url" spellcheck="false" placeholder="https://…github.io/zavoj/">
-        <button class="btn btn--small" id="use-current">POUŽÍT TUTO</button>
-      </div>
-      <div class="qr-grid" id="qr-grid"></div>
-      <div class="hr"></div>
-      <div class="board-actions">
-        <button class="btn btn--primary" id="to-board">NA TABULI →</button>
-        <button class="btn btn--ghost btn--small" id="print-qr">TISK</button>
-        <span class="faint" id="code-readout"></span>
+    <section class="screen" id="s-porod" data-screen="porod">
+      <div class="porod">
+
+        <div class="porod-welcome" id="porod-welcome" hidden>
+          <span class="eyebrow">POROD</span>
+          <h1>NARODÍ SE<br>MÍSTO <span id="welcome-seat">07</span></h1>
+          <p class="lede">Život už je vylosovaný. Ještě nevíš, kým budeš.</p>
+          <button class="btn btn--primary btn--wide" id="born-btn" type="button">▶ NARODIT SE</button>
+          <button class="btn btn--ghost btn--small" id="welcome-other" type="button">ZADAT JINÉ ČÍSLO</button>
+        </div>
+
+        <div class="porod-entry" id="porod-entry">
+          <span class="eyebrow">POROD</span>
+          <h1>NAROZENÍ</h1>
+          <p class="lede">Napiš číslo svého místa z tabule. Narodíš se do života, který ti padne.</p>
+
+          <form id="porod-form" novalidate>
+            <div class="field-row">
+              <label class="field-label" for="game-input">KÓD HRY</label>
+              <input class="field field--game" id="game-input" autocomplete="off" spellcheck="false"
+                     autocapitalize="characters" maxlength="8" aria-describedby="game-hint">
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="seat-input">ČÍSLO MÍSTA</label>
+              <input class="field field--seat" id="seat-input" autocomplete="off" inputmode="numeric"
+                     pattern="[0-9]*" maxlength="2" placeholder="07">
+            </div>
+            <button class="btn btn--primary btn--wide" type="submit">▶ NARODIT SE</button>
+          </form>
+
+          <p class="form-err" id="porod-err" role="alert"></p>
+          <p class="faint small" id="game-hint">
+            Kód hry je pro celou třídu stejný a je napsaný na tabuli. Necháš-li ho prázdný,
+            použije se dnešní hra.
+          </p>
+        </div>
+
+        <div class="porod-roll" id="porod-roll" hidden>
+          <div class="slot-box">
+            <div class="slot-head">
+              <h2>LOSUJE SE</h2>
+              <span id="roll-count">0 / 10</span>
+            </div>
+            <div class="slot" id="slot"></div>
+          </div>
+          <button class="btn btn--ghost btn--small" id="skip-btn" type="button">PŘESKOČIT</button>
+        </div>
+
+        <div class="porod-card" id="porod-card" hidden>
+          <div class="life-card">
+            <div class="life-top" id="life-top"></div>
+            <div class="attr-groups" id="attr-groups"></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn--primary btn--wide" id="to-vcr" type="button">CO TĚ ČEKÁ V ČR →</button>
+            <button class="btn btn--ghost btn--small" id="reset-seat" type="button">ZADAT JINÉ ČÍSLO</button>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- ============ TABULE ============ -->
-    <section class="screen" id="s-tabule" data-stage="tabule">
-      <div class="screen-head">
-        <h2>Nikdo si nevybral, kým se narodí</h2>
+    <!-- ============ V ČR ============ -->
+    <section class="screen screen--wide" id="s-vcr" data-screen="vcr">
+      <div class="vcr-head">
+        <div>
+          <span class="eyebrow" id="vcr-eyebrow">JAK JE NA TOM TŘÍDA</span>
+          <h1 id="vcr-title">SITUACE V ČR</h1>
+        </div>
+        <div class="switch switch--mode" id="vcr-switch" role="group" aria-label="Pohled">
+          <button type="button" data-mode="person">MOJE POSTAVA</button>
+          <button type="button" data-mode="all">VŠICHNI</button>
+        </div>
       </div>
-      <div class="board-actions">
-        <button class="btn btn--primary" id="reveal-one">ODHALIT DALŠÍ</button>
-        <button class="btn" id="reveal-all">ODHALIT VŠECHNO</button>
-        <button class="btn btn--ghost btn--small" id="to-debate">NA ROZPRAVU →</button>
-        <span class="faint" id="reveal-count"></span>
-      </div>
-      <div class="board-grid" id="board-grid"></div>
-    </section>
 
-    <!-- ============ ROZPRAVA ============ -->
-    <section class="screen" id="s-rozprava" data-stage="rozprava">
-      <div class="screen-head">
-        <h2>Změnili byste pravidla?</h2>
-      </div>
-      <div class="stats-strip" id="stats"></div>
-      <div id="contrast"></div>
-      <div class="hr"></div>
-      <div class="table-wrap" id="table-wrap"></div>
-      <div class="hr"></div>
-      <details class="sources-box">
-        <summary>Odkud jsou čísla</summary>
-        <div class="sources" id="sources"></div>
-      </details>
-      <div class="hr"></div>
-      <div class="board-actions">
-        <button class="btn" id="export-csv">STÁHNOUT CSV</button>
-        <button class="btn btn--ghost" id="new-game">NOVÁ HRA</button>
-        <span class="faint" id="version"></span>
-      </div>
+      <div class="vcr-body" id="vcr-person" hidden></div>
+      <div class="vcr-body" id="vcr-all" hidden></div>
     </section>
   </main>
 </div>
+
+<dialog class="zoom" id="zoom" aria-label="Zvětšená postava">
+  <button class="zoom-close" id="zoom-close" type="button" aria-label="Zavřít">×</button>
+  <div class="zoom-body" id="zoom-body"></div>
+</dialog>
+
+<div id="print-sheet" aria-hidden="true"></div>
 
 <noscript><div style="padding:24px">Aplikace potřebuje JavaScript.</div></noscript>
 
 <script src="assets/js/rng.js"></script>
 <script src="assets/js/data.js"></script>
-<script src="assets/js/constitution.js"></script>
+<script src="assets/js/czech.js"></script>
 <script src="assets/js/outcomes.js"></script>
 <script src="assets/js/life.js"></script>
 <script src="assets/js/pixel.js"></script>
 <script src="assets/js/qr.js"></script>
-<script src="assets/js/screen.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>

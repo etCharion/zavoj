@@ -32,17 +32,35 @@
     return mulberry32(hash(seedStr + '|' + label));
   }
 
+  function pad(n, w) {
+    var s = String(n);
+    while (s.length < w) s = '0' + s;
+    return s;
+  }
+
+  /* Čtyři znaky base36 — tolik stačí na to, aby se dvě hry ve stejný den
+     netrefily, a přitom se to dá nadiktovat ve třídě. */
+  function fourChars(n) {
+    var s = (n >>> 0).toString(36);
+    while (s.length < 4) s = '0' + s;
+    return s.slice(-4);
+  }
+
   function newSeed() {
-    var arr;
     if (root.crypto && root.crypto.getRandomValues) {
-      arr = new Uint32Array(1);
+      var arr = new Uint32Array(1);
       root.crypto.getRandomValues(arr);
-    } else {
-      arr = [((Date.now() ^ (Math.random() * 0xFFFFFFFF)) >>> 0)];
+      return fourChars(arr[0]);
     }
-    var s = (arr[0] >>> 0).toString(36);
-    while (s.length < 6) s = '0' + s;
-    return s.slice(-6);
+    return fourChars((Date.now() ^ (Math.random() * 0xFFFFFFFF)) >>> 0);
+  }
+
+  /* Výchozí hra dne: kdo otevře web bez kódu, dopočítá si stejnou populaci
+     jako tabule — proto jde na telefonu zadat jen číslo místa. */
+  function daySeed(d) {
+    d = d || new Date();
+    var ymd = d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2);
+    return fourChars(hash('zavoj|den|' + ymd));
   }
 
   /* ---------- rozdělení kvót ---------- */
@@ -107,25 +125,54 @@
   function intBetween(rnd, lo, hi) { return lo + Math.floor(rnd() * (hi - lo + 1)); }
 
   /* ---------- kód populace ---------- */
-  /* Formát: <seed>-<ústava>-<n>-<pořadí>   např. 3fk9mz-1021102-15-07 */
+  /* Adresa tabule:        index.html?z=<seed>-<n>
+     Adresa postavy:       index.html?z=<seed>-<n>&m=<místo>
+     Kód hry na tabuli:    <seed><nn>   např. K7QM15
+     Starý formát (seed-ústava-n-místo) se pořád přečte. */
 
-  function makeCode(seed, constCode, n, seat) {
-    return [seed, constCode, String(n), String(seat)].join('-');
+  function makeCode(seed, n, seat) {
+    var code = seed + '-' + n;
+    if (seat) code += '-' + seat;
+    return code;
+  }
+
+  function gameCode(seed, n) {
+    return String(seed).toLowerCase() + pad(n, 2);
+  }
+
+  function readGame(str) {
+    var s = String(str == null ? '' : str).toLowerCase().replace(/[^a-z0-9]/g, '');
+    var m = /^([a-z0-9]{4})([0-9]{1,2})$/.exec(s);
+    if (!m) return null;
+    var n = parseInt(m[2], 10);
+    if (!(n >= 3 && n <= 60)) return null;
+    return { seed: m[1], n: n };
   }
 
   function parseCode(code) {
     if (!code) return null;
-    var p = String(code).trim().split('-');
-    if (p.length < 3) return null;
-    var seed = p[0].replace(/[^a-z0-9]/gi, '');
-    var constCode = p[1].replace(/[^0-9]/g, '');
-    var n = parseInt(p[2], 10);
-    var seat = p.length > 3 ? parseInt(p[3], 10) : 0;
-    if (!seed || constCode.length !== Z.const.length) return null;
-    if (!(n >= 3 && n <= 60)) return null;
+    var raw = String(code).trim();
+    var game = readGame(raw);
+    if (game) return { seed: game.seed, n: game.n, seat: 0 };
+
+    var p = raw.split('-').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!p.length) return null;
+
+    var seed, n, seat = 0;
+    if (p.length >= 3 && /^[0-9]{7}$/.test(p[1])) {
+      /* starý formát: <seed>-<ústava>-<n>[-<místo>] */
+      seed = p[0]; n = parseInt(p[2], 10); seat = p.length > 3 ? parseInt(p[3], 10) : 0;
+    } else if (p.length >= 2) {
+      seed = p[0]; n = parseInt(p[1], 10); seat = p.length > 2 ? parseInt(p[2], 10) : 0;
+    } else {
+      return null;
+    }
+
+    seed = seed.replace(/[^a-z0-9]/gi, '').toLowerCase();
+    if (!seed || !(n >= 3 && n <= 60)) return null;
     n = Math.round(n);
     if (seat && (seat < 1 || seat > n)) seat = 0;
-    return { seed: seed, constCode: constCode, n: n, seat: seat || 0 };
+    return { seed: seed, n: n, seat: seat || 0 };
   }
 
   Z.rng = {
@@ -133,11 +180,17 @@
     hash: hash,
     stream: stream,
     newSeed: newSeed,
+    daySeed: daySeed,
     allocate: allocate,
     shuffle: shuffle,
     pick: pick,
     pickWeighted: pickWeighted,
     intBetween: intBetween
   };
-  Z.code = { make: makeCode, parse: parseCode };
+  Z.code = {
+    make: makeCode,
+    parse: parseCode,
+    game: gameCode,
+    readGame: readGame
+  };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -3,72 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ZÁVOJ</title>
+<title>ZÁVOJ — narození</title>
 <meta name="theme-color" content="#0a0812">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0812'/%3E%3Crect x='4' y='3' width='8' height='2' fill='%23c9a227'/%3E%3Crect x='3' y='5' width='10' height='6' fill='%23c9a227'/%3E%3Crect x='5' y='7' width='2' height='1' fill='%230a0812'/%3E%3Crect x='9' y='7' width='2' height='1' fill='%230a0812'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/app.css">
 </head>
-<body class="student">
-
-<button class="icon-btn sound-toggle" id="sound-btn" aria-pressed="false" title="Zvuk">ZVUK: VYP</button>
-
-<div class="phone">
-
-  <section class="st-screen" id="st-error">
-    <div class="st-hero">
-      <h1>KÓD NEPLATÍ</h1>
-      <a class="btn" href="index.html">NA TABULI</a>
-    </div>
-  </section>
-
-  <section class="st-screen" id="st-intro">
-    <div class="st-hero">
-      <canvas id="st-banner" width="440" height="150" role="img"
-        aria-label="Noční obloha a siluety před závojem."></canvas>
-      <div>
-        <span class="eyebrow" id="seat-label">PŘED NAROZENÍM</span>
-        <h1>TVŮJ ŽIVOT ZAČÍNÁ</h1>
-      </div>
-      <button class="btn btn--primary btn--wide" id="born-btn">▶ NARODIT SE</button>
-    </div>
-  </section>
-
-  <section class="st-screen" id="st-roll">
-    <div class="slot-box">
-      <div class="slot-head">
-        <h2>LOSUJE SE</h2>
-        <span id="roll-count">0 / 10</span>
-      </div>
-      <div class="slot" id="slot"></div>
-    </div>
-    <button class="btn btn--ghost btn--small" id="skip-btn">PŘESKOČIT</button>
-  </section>
-
-  <section class="st-screen" id="st-life">
-    <div class="life-card" id="life-card">
-      <div class="life-top" id="life-top"></div>
-      <div class="attr-groups" id="attr-groups"></div>
-    </div>
-
-    <div class="outcomes" id="outcomes"></div>
-
-    <div class="st-footer">
-      <div class="again">
-        <button class="btn btn--ghost btn--small" id="replay-btn">ZNOVU</button>
-        <a class="btn btn--ghost btn--small" href="index.html">NA TABULI</a>
-      </div>
-      <span class="faint" id="st-version"></span>
-    </div>
-  </section>
+<body>
+<!-- Stará adresa z dřív nahraných QR kódů. Všechno už je v index.html,
+     takže se sem jen přesměruje a kód hry z adresy zůstane. -->
+<div style="padding:24px;max-width:42ch">
+  <p>Otevírám narození…</p>
+  <p><a id="fallback" href="index.html?v=narozeni">Klikni sem, jestli se to samo nepřesměruje.</a></p>
 </div>
-
-<script src="assets/js/rng.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/constitution.js"></script>
-<script src="assets/js/outcomes.js"></script>
-<script src="assets/js/life.js"></script>
-<script src="assets/js/pixel.js"></script>
-<script src="assets/js/student.js"></script>
+<script>
+(function () {
+  var q = location.search.replace(/^\?/, '');
+  var url = 'index.html?' + (q ? q + '&' : '') + 'v=narozeni';
+  var link = document.getElementById('fallback');
+  if (link) link.href = url;
+  location.replace(url);
+})();
+</script>
 </body>
 </html>

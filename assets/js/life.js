@@ -40,8 +40,6 @@
   };
   Z.fmt = fmt;
 
-  /* Růstový počet obyvatel: hotová populace je deterministická,
-     nezávislá na pořadí kreslení. */
   function refValue(attr, ranks) {
     var w = typeof ranks.wealth === 'number' ? ranks.wealth : 0.5;
     var k = typeof ranks.klass === 'number' ? ranks.klass : 0.5;
@@ -58,9 +56,8 @@
     return max > 0 ? (opt.rank || 0) / max : 0.5;
   }
 
-  function build(seed, constCode, n) {
-    var mods = Z.const.modifiers(constCode);
-    var meters = Z.const.meters(constCode);
+  function build(seed, n) {
+    n = Math.max(3, Math.min(60, Math.round(n || 15)));
     var seats = [];
     for (var i = 0; i < n; i++) {
       seats.push({ seat: i + 1, attr: {}, opt: {}, rank: {} });
@@ -72,14 +69,6 @@
       if (!attr) return;
 
       var weights = attr.options.map(function (o) { return o.w; });
-
-      /* Ústava mění složení populace jen u migrace. */
-      if (key === 'migration') {
-        weights = attr.options.map(function (o) {
-          return o.id === 'cz' ? o.w : o.w * mods.migMul;
-        });
-      }
-
       var counts = Z.rng.allocate(n, weights, Z.rng.stream(seed, key + '|count'));
 
       /* pytel seřazený podle pořadí (od nejnižšího zvýhodnění) */
@@ -110,8 +99,6 @@
         if (attr.key === 'edu') seats[si].rank.edu = normRank(opt, attr.options);
         if (attr.key === 'health') seats[si].rank.health = normRank(opt, attr.options);
       });
-
-      attr._counts = counts;
     });
 
     /* --- doplnění konkrétností --- */
@@ -142,17 +129,8 @@
       };
     });
 
-    var pop = {
-      seed: seed,
-      constCode: constCode,
-      n: n,
-      mods: mods,
-      meters: meters,
-      seats: seats,
-      choices: Z.const.parse(constCode)
-    };
-
-    seats.forEach(function (s) { s.out = Z.outcomes.compute(s, mods); });
+    var pop = { seed: seed, n: n, seats: seats };
+    seats.forEach(function (s) { s.out = Z.outcomes.compute(s); });
     pop.stats = stats(pop);
     return pop;
   }
@@ -170,29 +148,10 @@
     var pov = s.map(function (x) { return x.out.pov; });
     var life = s.map(function (x) { return x.out.life; });
     function avg(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
-    var expected = {};
-    Z.attrs.forEach(function (a) {
-      var counts = Z.rng.allocate(pop.n, a.options.map(function (o) { return o.w; }), Z.rng.stream(pop.seed, a.key + '|count'));
-      expected[a.key] = counts;
-    });
     return {
       uniAvg: avg(uni), uniMin: Math.min.apply(null, uni), uniMax: Math.max.apply(null, uni),
-      povAvg: avg(pov), povHigh: s.filter(function (x) { return x.out.pov > 0.2; }).length,
-      lifeAvg: avg(life), lifeMin: Math.min.apply(null, life), lifeMax: Math.max.apply(null, life),
-      expected: expected,
-      reality: (function () {
-        var r = {};
-        Z.attrs.forEach(function (a) {
-          var counts = a.options.map(function () { return 0; });
-          pop.seats.forEach(function (st) {
-            var idx = -1;
-            a.options.forEach(function (o, i) { if (o.id === st.attr[a.key]) idx = i; });
-            if (idx >= 0) counts[idx]++;
-          });
-          r[a.key] = counts;
-        });
-        return r;
-      })()
+      povAvg: avg(pov),
+      lifeAvg: avg(life), lifeMin: Math.min.apply(null, life), lifeMax: Math.max.apply(null, life)
     };
   }
 

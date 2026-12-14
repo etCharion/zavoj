@@ -1,6 +1,7 @@
-/* ZÁVOJ — model životních šancí.
+/* ZÁVOJ — model životních šancí v ČR.
    Záměrně jednoduchý a čitelný: logistický model s vypsanými vahami.
-   Není to předpověď, je to ilustrace toho, jak moc záleží na startu. */
+   Není to předpověď, je to ilustrace toho, jak moc záleží na startu.
+   Politické páky zmizely spolu s ústavou — platí česká pravidla pro všechny. */
 (function (root) {
   'use strict';
   var Z = root.ZAVOJ = root.ZAVOJ || {};
@@ -29,17 +30,14 @@
 
   /* Věk dožití. */
   var LIFE_HEALTH = { zdravy: 0, drobne: -0.6, chronicka: -3.0, omezeni: -8.0, tezke: -22.0 };
-  var LIFE_SEVERITY = { zdravy: 0, drobne: 0.1, chronicka: 0.45, omezeni: 0.8, tezke: 1.0 };
   var LIFE_KLASS = [-2.0, -1.2, -0.5, 0, 0.8, 1.6];
 
   function rank0(v) { return typeof v === 'number' ? v : 0; }
 
-  function compute(seat, mods) {
+  function compute(seat) {
     var a = seat.attr;
     var wr = rank0(seat.opt.wealth.rank);
     var kr = rank0(seat.opt.klass.rank);
-    var hr = rank0(seat.opt.health.rank);
-    var lowWealth = wr <= 2;
 
     /* ---------- vysoká škola ---------- */
     var uniF = [
@@ -47,10 +45,9 @@
       { key: 'wealth', label: 'bohatství rodičů', v: ((wr - 3) / 3) * 0.55 },
       { key: 'klass', label: 'společenská třída', v: ((kr - 2.5) / 2.5) * 0.35 },
       { key: 'place', label: 'místo narození', v: UNI_PLACE[a.place] || 0 },
-      { key: 'mig', label: 'migrační původ', v: (UNI_MIG[a.migration] || 0) * mods.disc },
+      { key: 'mig', label: 'migrační původ', v: UNI_MIG[a.migration] || 0 },
       { key: 'health', label: 'zdraví', v: UNI_HEALTH[a.health] || 0 },
-      { key: 'sex', label: 'pohlaví', v: a.sex === 'f' ? 0.25 : -0.22 },
-      { key: 'policy', label: 'školská politika', v: (mods.eduAll || 0) + (mods.eduLow || 0) * (lowWealth ? 1 : 0.3) }
+      { key: 'sex', label: 'pohlaví', v: a.sex === 'f' ? 0.25 : -0.22 }
     ];
     var uniZ = UNI_BASE + sum(uniF);
 
@@ -59,22 +56,21 @@
       { key: 'wealth', label: 'bohatství rodičů', v: POV_WEALTH[wr] || 0 },
       { key: 'klass', label: 'společenská třída', v: POV_KLASS[kr] || 0 },
       { key: 'family', label: 'rodina', v: POV_FAMILY[a.family] || 0 },
-      { key: 'health', label: 'zdraví', v: (POV_HEALTH[a.health] || 0) + (mods.povSick || 0) * (LIFE_SEVERITY[a.health] || 0) },
-      { key: 'mig', label: 'migrační původ', v: (POV_MIG[a.migration] || 0) * mods.disc },
-      { key: 'sib', label: 'sourozenci', v: POV_SIB[a.siblings] || 0 },
-      { key: 'policy', label: 'sociální politika', v: (mods.povAll || 0) + (mods.inherit || 0) * (lowWealth ? 1 : -0.5) }
+      { key: 'health', label: 'zdraví', v: POV_HEALTH[a.health] || 0 },
+      { key: 'mig', label: 'migrační původ', v: POV_MIG[a.migration] || 0 },
+      { key: 'sib', label: 'sourozenci', v: POV_SIB[a.siblings] || 0 }
     ];
-    /* krása: společnost ji oceňuje víc, když ji zákon nechrání */
-    var beautyPenalty = ((seat.opt.beauty.rank || 0) <= 1 ? 0.22 : 0) * mods.disc;
-    povF.push({ key: 'beauty', label: 'vzhled', v: beautyPenalty });
+    /* krása: společnost ji oceňuje, i když se o ní nemluví */
+    if ((seat.opt.beauty.rank || 0) <= 1) {
+      povF.push({ key: 'beauty', label: 'vzhled', v: 0.22 });
+    }
     var povZ = POV_BASE + sum(povF);
 
     /* ---------- věk dožití ---------- */
     var lifeF = [
-      { key: 'health', label: 'zdraví', v: (LIFE_HEALTH[a.health] || 0) + (mods.lifeSick || 0) * (LIFE_SEVERITY[a.health] || 0) },
+      { key: 'health', label: 'zdraví', v: LIFE_HEALTH[a.health] || 0 },
       { key: 'klass', label: 'společenská třída', v: LIFE_KLASS[kr] || 0 },
-      { key: 'wealth', label: 'bohatství rodičů', v: (wr - 3) * 0.25 },
-      { key: 'policy', label: 'zdravotní politika', v: (mods.lifeAll || 0) * 0.35 }
+      { key: 'wealth', label: 'bohatství rodičů', v: (wr - 3) * 0.25 }
     ];
     var lifeBase = LIFE_BASE[a.sex] || 79;
 
@@ -114,6 +110,12 @@
     compute: compute,
     UNI_BASE: sig(UNI_BASE),
     POV_BASE: sig(POV_BASE),
-    LIFE_BASE: LIFE_BASE
+    LIFE_BASE: LIFE_BASE,
+    /* s čím se srovnává na kartě „V ČR“ */
+    REF: {
+      uni: 0.19,          /* podíl vysokoškoláků v populaci 15+ */
+      povKids: 0.15,      /* ohrožení chudobou u dětí */
+      life: LIFE_BASE
+    }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
