@@ -14,9 +14,13 @@ který běží na GitHub Pages.
 přepne do zobrazení **NAROZENÍ**. **→ `student.html`** je jen přesměrování pro
 QR kódy vytištěné ze starší verze.
 
-![Tabule s QR kódy a dvěma odhalenými postavami](docs/nahled-tabule.png)
+![Tabule: místo postav QR kódy, tři už odhalené](docs/nahled-tabule.png)
 
 ![Karta života na telefonu](docs/nahled-karta.png)
+
+![Karta V ČR: co z toho pro tuhle postavu plyne](docs/nahled-postava.png)
+
+![Situace v ČR pro celou třídu](docs/nahled-situace.png)
 
 ---
 
@@ -205,6 +209,9 @@ očí i obočí jsou losované zvlášť. Etnicitu portrét záměrně neznázor
 - **Model šancí** — `assets/js/outcomes.js`, konstanty `UNI_*`, `POV_*`, `LIFE_*`.
 - **Barvy a písmo** — `assets/css/base.css`, blok `:root`.
 - **Počet studentů** — posuvník přímo na tabuli (3–60).
+- **Nová verze souborů** — když měníte JS nebo CSS, zvyšte `Z.version`
+  v `data.js` a stejný řetězec napište do `?v=` u značek v `index.html`.
+  Prohlížeč si pak nevezme starý skript z cache.
 
 Rozšíření o další atribut = přidat položku do `Z.attrs` v `data.js` a doplnit
 popisek do `Z.short`. Zbytek (kvóty, korelace, karty, tabulka) se přizpůsobí sám.

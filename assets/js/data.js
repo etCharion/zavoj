@@ -5,7 +5,7 @@
   'use strict';
   var Z = root.ZAVOJ = root.ZAVOJ || {};
 
-  Z.version = '2.0.0';
+  Z.version = '2.0.1';
 
   /* Skupiny pro kartu života. */
   Z.groups = [

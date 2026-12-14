@@ -10,6 +10,7 @@
     'K': '#0d0a12', /* obrys */
     'S': '#f2c9a2', /* kůže */
     's': '#d69b72', /* stín kůže */
+    'm': '#8a4132', /* rty */
     'H': '#2b1d16', /* vlasy */
     'h': '#6b4526',
     'W': '#efe9d8', /* bílá */
@@ -613,9 +614,12 @@
       px(g, 7, 18, 'P'); px(g, 8, 18, 'P'); px(g, 8, 19, 'P');
     }
 
-    /* 3. hlava, vlasy, obličej */
+    /* 3. hlava, náušnice, vlasy, obličej */
     stampRows(g, SPR.head, 0);
-    stampRows(g, HAIRS[(look.hair || 0) % HAIRS.length], 0);
+    var hi = (look.hair || 0) % HAIRS.length;
+    var longHair = (hi === 1 || hi === 9);
+    if (look.earring && !longHair) { px(g, 4, 10, 'M'); px(g, 15, 10, 'M'); }
+    stampRows(g, HAIRS[hi], 0);
     stampRows(g, SPR.face, 0);
 
     /* oči a stíny pod nimi */
@@ -635,19 +639,18 @@
       px(g, 11, 7, 'H'); px(g, 12, 7, 'H');
     }
 
-    /* pusa: 0 neutrální, 1 úsměv, 2 široká, 3 zamračená */
-    px(g, 9, 11, 'S'); px(g, 10, 11, 'S');
+    /* pusa: 0 neutrální, 1 úsměv, 2 široká, 3 zamračená. Kreslí se barvou rtů,
+       ne stínem kůže — jinak působí jako knír. */
     if (look.mouth === 1) {
-      px(g, 9, 11, 's'); px(g, 10, 11, 's');
-      px(g, 8, 10, 's'); px(g, 11, 10, 's');
+      px(g, 8, 11, 'm'); px(g, 11, 11, 'm');
+      px(g, 9, 12, 'm'); px(g, 10, 12, 'm');
     } else if (look.mouth === 2) {
-      px(g, 8, 11, 's'); px(g, 9, 11, 's');
-      px(g, 10, 11, 's'); px(g, 11, 11, 's');
+      for (var mo = 8; mo <= 11; mo++) px(g, mo, 11, 'm');
+      px(g, 9, 12, 'm'); px(g, 10, 12, 'm');
     } else if (look.mouth === 3) {
-      px(g, 9, 10, 's'); px(g, 10, 10, 's');
-      px(g, 8, 11, 's'); px(g, 11, 11, 's');
+      for (var m3 = 8; m3 <= 11; m3++) px(g, m3, 12, 'm');
     } else {
-      px(g, 9, 11, 's'); px(g, 10, 11, 's');
+      px(g, 9, 11, 'm'); px(g, 10, 11, 'm');
     }
 
     /* vousy: 1 strniště, 2 plnovous, 3 knír */
@@ -663,9 +666,9 @@
       px(g, 9, 10, 'H'); px(g, 10, 10, 'H');
     }
 
-    /* brýle, náušnice, naslouchátko, hůl */
+    /* brýle, náušnice u dlouhých vlasů, naslouchátko, hůl */
     if (look.glasses) stampRows(g, SPR.glasses, 0);
-    if (look.earring) { px(g, 4, 10, 'M'); px(g, 15, 10, 'M'); }
+    if (look.earring && longHair) { px(g, 3, 11, 'M'); px(g, 16, 11, 'M'); }
     if (look.hearing) { px(g, 15, 9, 'A'); px(g, 15, 10, 'A'); }
     if (look.cane) {
       line(g, 1, 19, 4, 13, 'p');
@@ -691,12 +694,12 @@
       var ctx = big.getContext('2d');
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(c, 0, 0, 20 * scale, 20 * scale);
-      /* jiskřičky pro nadprůměrnou krásu */
+      /* jiskřičky pro nadprůměrnou krásu: drobné, těsně u hlavy */
       if (look.sparkle && scale >= 5) {
-        var marks = [[2, 2], [17, 3], [16, 15]];
+        var marks = [[4, 3], [15, 4], [3, 11]];
         ctx.fillStyle = '#ffe9a3';
         for (var i = 0; i < Math.min(marks.length, look.sparkle + 1); i++) {
-          ctx.fillRect(marks[i][0] * scale, marks[i][1] * scale, scale * 2, scale * 2);
+          ctx.fillRect(marks[i][0] * scale, marks[i][1] * scale, scale, scale);
         }
       }
       return big;
