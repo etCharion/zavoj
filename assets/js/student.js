@@ -226,7 +226,7 @@
       {
         k: 'Riziko, že budeš žít v chudobě',
         v: Math.round(out.pov * 100) + '&nbsp;%',
-        cmp: 'průměr v ČR ' + Math.round(Z.outcomes.POV_BASE * 1000) / 10 + ' % · čím nižší, tím líp',
+        cmp: 'průměr v ČR ' + (Z.outcomes.POV_BASE * 100).toFixed(1).replace('.', ',') + ' % · čím nižší, tím líp',
         factors: out.povFactors
       },
       {
