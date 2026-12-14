@@ -15,8 +15,8 @@ na konci je to jen generátor náhody.
 ## Příprava (5 minut před hodinou)
 
 - [ ] Web otevřený na projektoru, **NOVÁ HRA**, ústava prázdná.
-- [ ] V obrazovce *Porod* vyplněná **adresa aplikace** (nejlépe předem přes
-      `?base=https://…`), jinak se QR kódy nevygenerují.
+- [ ] V obrazovce *Porod* zkontrolovaná **adresa aplikace** — doplní se sama,
+      ale musí to být veřejná adresa (`https://…github.io/zavoj/`).
 - [ ] Zkušební naskenování jednoho kódu vlastním telefonem.
 - [ ] Zvuk na projektoru: **ZVUK: ZAP** (volitelné, studenti mají na telefonu vypnuto).
 - [ ] Vědět, kolik je studentů — pole *Počet míst v semináři* (výchozí 15).

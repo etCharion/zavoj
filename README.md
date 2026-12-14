@@ -8,6 +8,8 @@ odpovídají reálným českým datům přepočteným na patnáct míst.
 Bez serveru, bez přihlášení, bez ukládání dat o studentech. Jeden statický web,
 který běží na GitHub Pages.
 
+**Živá verze: <https://etcharion.github.io/zavoj/>**
+
 **→ `index.html`** je obrazovka pro učitele a projektor. **→ `student.html`**
 otevírají studenti na telefonu přes QR kód.
 
@@ -48,10 +50,9 @@ git push -u origin main
    Přiložený workflow `.github/workflows/pages.yml` web po každém pushi nasadí.
 4. Web poběží na `https://UZIVATEL.github.io/zavoj/`.
 
-**Tuhle adresu je potřeba zadat do aplikace.** Na obrazovce *Porod* je pole
-„Adresa aplikace“ — vložte `https://UZIVATEL.github.io/zavoj/`. Když web
-otevřete přímo z této adresy, stačí kliknout na **POUŽÍT TUTO STRÁNKU**.
-Bez správné adresy QR kódy nefungují (nikam nevedou).
+Adresa pro QR kódy se doplní sama podle toho, odkud web otevřete. V poli
+„Adresa aplikace“ na obrazovce *Porod* ji zkontrolujte — musí to být adresa,
+která je dostupná z telefonu (tedy `https://…github.io/zavoj/`, ne soubor na disku).
 
 ### Lokální spuštění
 

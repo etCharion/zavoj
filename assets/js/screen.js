@@ -692,6 +692,12 @@
       }
       state.pop = null;
     }
+    /* adresa pro QR kódy: když web běží z internetu, doplní se sama */
+    if (!state.baseUrl && /^https?:$/.test(location.protocol)) {
+      state.baseUrl = normalizeBase(location.origin + location.pathname);
+      save();
+    }
+
     initTitle();
     renderRules();
     $('#rules').addEventListener('click', onPick);
