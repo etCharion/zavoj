@@ -21,7 +21,13 @@
     'd': '#35353f', /* tmavá šedá */
     'M': '#c9a227', /* zlato */
     'x': '#9a9cae', /* šedá (brýle, stíny) */
-    'r': '#9c4034'  /* červená */
+    'r': '#9c4034', /* červená */
+    'N': '#1c1b26', /* tmavý oblek */
+    'n': '#34324a', /* tmavý oblek, světlo */
+    'P': '#7a6446', /* záplata */
+    'p': '#a88a5e', /* nit na záplatě */
+    'A': '#8fb3c9', /* zdravotní pomůcka */
+    'Q': '#8f6f63'  /* stíny pod očima */
   };
 
   var SKIN = [
@@ -329,6 +335,10 @@
   }
 
   /* ---------- portrét ---------- */
+  /* 20×20 mřížka, vrstvy: vozík → oblečení → záplata/řetěz → hlava → vlasy
+     → obličej → vousy → brýle → šperk → hůl. Stav a postavení mají být vidět
+     na první pohled: oblek a zlato nahoře, záplata a mikina dole, hůl nebo
+     vozík u zdravotního omezení. Etnicitu portrét záměrně neznázorňuje. */
   var SPR = {
     head: [
       '....................',
@@ -398,8 +408,9 @@
     ]
   };
 
+  /* 12 účesů. Dlouhé prameny drží jen kraje (x 4–5 a 14–15), aby nezakryly oči. */
   var HAIRS = [
-    [
+    [ /* 0 krátké, mužské */
       '....................',
       '....................',
       '......HHHHHHHH......',
@@ -409,7 +420,7 @@
       '......h......h......',
       '....................'
     ],
-    [
+    [ /* 1 dlouhé, ženské */
       '....................',
       '....................',
       '......HHHHHHHH......',
@@ -423,7 +434,7 @@
       '....Hh........hH....',
       '.....h........h.....'
     ],
-    [
+    [ /* 2 bob */
       '....................',
       '........HHHH........',
       '......HHHHHHHH......',
@@ -433,7 +444,7 @@
       '.....Hh......hH.....',
       '......H......H......'
     ],
-    [
+    [ /* 3 kudrnaté */
       '....................',
       '......H..HH..H......',
       '......HHHHHHHH......',
@@ -441,71 +452,237 @@
       '.....HHHHHHHHHH.....',
       '.....hH......Hh.....',
       '......H......H......'
+    ],
+    [ /* 4 ježek */
+      '....................',
+      '....................',
+      '......HHHHHHHH......',
+      '......H......H......',
+      '.....h........h.....'
+    ],
+    [ /* 5 pleš */
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '....................',
+      '.....h........h.....',
+      '.....h........h.....'
+    ],
+    [ /* 6 ustupující vlasová linie */
+      '....................',
+      '....................',
+      '....................',
+      '......H......H......',
+      '.....H........H.....',
+      '.....H........H.....',
+      '.....h........h.....'
+    ],
+    [ /* 7 culík */
+      '....................',
+      '....................',
+      '......HHHHHHHH......',
+      '.....HHHHHHHHHH.....',
+      '.....HHHHHHHHHH.....',
+      '.....Hh......hH.....',
+      '......h......hHH....',
+      '............H..H....',
+      '............HHH.....'
+    ],
+    [ /* 8 drdol */
+      '..........HH........',
+      '.........HHHH.......',
+      '........HHHHHH......',
+      '......HHHHHHHH......',
+      '.....HHHHHHHHHH.....',
+      '.....Hh......hH.....',
+      '......h......h......'
+    ],
+    [ /* 9 vlnité dlouhé */
+      '....................',
+      '....................',
+      '......HHHHHHHH......',
+      '.....HHHHHHHHHH.....',
+      '....HHHHHHHHHHHH....',
+      '....Hh........hH....',
+      '...Hh..........hH...',
+      '...Hh..........hH...',
+      '....h..........h....',
+      '...Hh..........hH...',
+      '....h..........h....',
+      '....h..........h....'
+    ],
+    [ /* 10 mikádo */
+      '....................',
+      '....................',
+      '.......HHHHHH.......',
+      '.....HHHHHHHHHH.....',
+      '.....HHHHHHHHHH.....',
+      '.....Hh......hH.....',
+      '.....Hh......hH.....'
+    ],
+    [ /* 11 afro */
+      '.......HHHHHH.......',
+      '.....HHHHHHHHHH.....',
+      '....HHHHHHHHHHHH....',
+      '...HHHHHHHHHHHHHH...',
+      '...Hh..........hH...',
+      '....h..........h....',
+      '....h..........h....'
     ]
   ];
 
+  /* 8 oblečení podle třídy: 0–2 na okraji a v dělnické, 6–7 nahoře. */
   var CLOTHES = [
-    [ /* 0: mikina */
+    [ /* 0 ošuntělá mikina */
       '.....KggdggdggK.....',
       '....KggggggggggK....',
-      '...KggggggggggggK...',
-      '..KggggggggggggggK..'
+      '...KgggggggggggK....',
+      '..KgggggggggggggK...'
     ],
-    [ /* 1: pracovní bunda */
+    [ /* 1 pracovní bunda */
       '.....KrrrdrrrrK.....',
       '....KrrrrdrrrrrK....',
       '...KrrrrrddrrrrrK...',
       '..KrrrrrddrrrrrrrK..'
     ],
-    [ /* 2: košile */
-      '.....KbbBBBBbbK.....',
-      '....KbBBBBBBBBbK....',
+    [ /* 2 tričko */
+      '.....KBBBSSBBBK.....',
+      '....KBBBBBBBBBBK....',
       '...KBBBBBBBBBBBBK...',
       '..KBBBBBBBBBBBBBBK..'
     ],
-    [ /* 3: svetr */
+    [ /* 3 košile */
+      '.....KWWWSSWWWK.....',
+      '....KWWWWxWWWWWK....',
+      '...KWWWWWxWWWWWWK...',
+      '..KWWWWWWxWWWWWWWK..'
+    ],
+    [ /* 4 svetr */
       '.....KGGGWWGGGK.....',
       '....KGGGGWWGGGGK....',
       '...KGGGGGWWGGGGGK...',
       '..KGGGGGGWWGGGGGGK..'
     ],
-    [ /* 4: oblek */
+    [ /* 5 sako, otevřený límec */
       '.....KdddWWdddK.....',
-      '....KddddMMddddK....',
-      '...KddddddMMddddK...',
-      '..KddddddMMddddddK..'
+      '....KddddWWddddK....',
+      '...KdddddWWdddddK...',
+      '..KddddddWWddddddK..'
     ],
-    [ /* 5: oblek elity */
-      '.....KKKKWWKKKK.....',
-      '....KKKKKMMKKKKK....',
-      '...KKKKKKMMKKKKKK...',
-      '..KKKKKKMMKKKKKKKK..'
+    [ /* 6 oblek s kravatou */
+      '.....KdddSSdddK.....',
+      '....KddddBBddddK....',
+      '...KdddddBBdddddK...',
+      '..KddddddBBddddddK..'
+    ],
+    [ /* 7 oblek elity se zlatou kravatou */
+      '.....KNNNWWNNNK.....',
+      '....KNNNNMMNNNNK....',
+      '...KNNNNNMMNNNNNK...',
+      '..KNNNNNNMMNNNNNNK..'
     ]
   ];
 
-  function composePortrait(look, scale) {
-    var g = grid(20, 20);
-    function stamp(rows, ox, oy) {
-      for (var y = 0; y < rows.length; y++) {
-        var r = rows[y];
-        for (var x = 0; x < r.length; x++) {
-          var ch = r.charAt(x);
-          if (ch === '.' || ch === ' ') continue;
-          px(g, ox + x, oy + y, ch);
-        }
+  function stampRows(g, rows, oy) {
+    for (var y = 0; y < rows.length; y++) {
+      var r = rows[y];
+      for (var x = 0; x < r.length; x++) {
+        var ch = r.charAt(x);
+        if (ch === '.' || ch === ' ') continue;
+        px(g, x, oy + y, ch);
       }
     }
-    var cloth = CLOTHES[Math.max(0, Math.min(5, look.cloth || 0))];
-    var y0 = 20 - cloth.length;
-    stamp(cloth, 0, y0);
-    stamp(SPR.head, 0, 0);
-    stamp(HAIRS[look.hair % HAIRS.length], 0, 0);
-    stamp(SPR.face, 0, 0);
-    if (look.glasses) stamp(SPR.glasses, 0, 0);
+  }
+
+  function composePortrait(look, scale) {
+    look = look || {};
+    var g = grid(20, 20);
+
+
+    /* 1. oblečení */
+    var ci = Math.max(0, Math.min(CLOTHES.length - 1, look.cloth || 0));
+    stampRows(g, CLOTHES[ci], 20 - CLOTHES[ci].length);
+
+    /* 2. zlato a záplata */
+    if (look.chain) {
+      px(g, 8, 16, 'M'); px(g, 11, 16, 'M');
+      px(g, 9, 17, 'M'); px(g, 10, 17, 'M');
+    }
+    if (look.patch) {
+      px(g, 7, 18, 'P'); px(g, 8, 18, 'P'); px(g, 8, 19, 'P');
+    }
+
+    /* 3. hlava, vlasy, obličej */
+    stampRows(g, SPR.head, 0);
+    stampRows(g, HAIRS[(look.hair || 0) % HAIRS.length], 0);
+    stampRows(g, SPR.face, 0);
+
+    /* oči a stíny pod nimi */
+    var eyes = ['E', 'B', 'G'];
+    var eye = eyes[(look.eye || 0) % eyes.length];
+    px(g, 7, 8, eye); px(g, 12, 8, eye);
+    if (look.bags) { px(g, 7, 9, 'Q'); px(g, 12, 9, 'Q'); }
+
+    /* obočí: 0 rovné, 1 jemné, 2 zvednuté */
+    if (look.brow === 1) {
+      px(g, 8, 7, 'H'); px(g, 11, 7, 'H');
+    } else if (look.brow === 2) {
+      px(g, 7, 6, 'H'); px(g, 8, 6, 'H');
+      px(g, 11, 6, 'H'); px(g, 12, 6, 'H');
+    } else {
+      px(g, 7, 7, 'H'); px(g, 8, 7, 'H');
+      px(g, 11, 7, 'H'); px(g, 12, 7, 'H');
+    }
+
+    /* pusa: 0 neutrální, 1 úsměv, 2 široká, 3 zamračená */
+    px(g, 9, 11, 'S'); px(g, 10, 11, 'S');
+    if (look.mouth === 1) {
+      px(g, 9, 11, 's'); px(g, 10, 11, 's');
+      px(g, 8, 10, 's'); px(g, 11, 10, 's');
+    } else if (look.mouth === 2) {
+      px(g, 8, 11, 's'); px(g, 9, 11, 's');
+      px(g, 10, 11, 's'); px(g, 11, 11, 's');
+    } else if (look.mouth === 3) {
+      px(g, 9, 10, 's'); px(g, 10, 10, 's');
+      px(g, 8, 11, 's'); px(g, 11, 11, 's');
+    } else {
+      px(g, 9, 11, 's'); px(g, 10, 11, 's');
+    }
+
+    /* vousy: 1 strniště, 2 plnovous, 3 knír */
+    if (look.beard === 1) {
+      for (var b1 = 7; b1 <= 12; b1++) px(g, b1, 13, 'h');
+      for (var b2 = 8; b2 <= 11; b2++) px(g, b2, 14, 'h');
+    } else if (look.beard === 2) {
+      for (var by = 12; by <= 13; by++) {
+        for (var b3 = 6; b3 <= 13; b3++) px(g, b3, by, 'H');
+      }
+      for (var b4 = 7; b4 <= 12; b4++) px(g, b4, 14, 'H');
+    } else if (look.beard === 3) {
+      px(g, 9, 10, 'H'); px(g, 10, 10, 'H');
+    }
+
+    /* brýle, náušnice, naslouchátko, hůl */
+    if (look.glasses) stampRows(g, SPR.glasses, 0);
+    if (look.earring) { px(g, 4, 10, 'M'); px(g, 15, 10, 'M'); }
+    if (look.hearing) { px(g, 15, 9, 'A'); px(g, 15, 10, 'A'); }
+    if (look.cane) {
+      line(g, 1, 19, 4, 13, 'p');
+      line(g, 2, 19, 5, 13, 'p');
+      px(g, 4, 12, 'K'); px(g, 5, 12, 'K'); px(g, 5, 11, 'K');
+    }
+    if (look.plaster) {
+      px(g, 6, 10, 'W'); px(g, 5, 10, 'W'); px(g, 7, 10, 'W');
+      px(g, 6, 9, 'W'); px(g, 6, 11, 'W');
+    }
 
     var skin = SKIN[(look.skin || 0) % SKIN.length];
-    var hair = HAIR[(look.hairColor || 0) % HAIR.length];
-    var over = { S: skin.S, s: skin.s, H: hair.H, h: hair.h };
+    var hairCol = HAIR[(look.hairColor || 0) % HAIR.length];
+    var over = {
+      S: skin.S, s: skin.s, H: hairCol.H, h: hairCol.h,
+      x: look.glassesGold ? '#d9b34a' : '#9a9cae'
+    };
 
     var c = spriteCanvas(toRows(g), 1, over);
     if (scale && scale > 1) {
@@ -519,11 +696,7 @@
         var marks = [[2, 2], [17, 3], [16, 15]];
         ctx.fillStyle = '#ffe9a3';
         for (var i = 0; i < Math.min(marks.length, look.sparkle + 1); i++) {
-          ctx.fillRect(marks[i][0] * scale, marks[i][1] * scale, scale, scale);
-          ctx.fillRect((marks[i][0] - 1) * scale, marks[i][1] * scale, scale, scale);
-          ctx.fillRect(marks[i][0] * scale, (marks[i][1] - 1) * scale, scale, scale);
-          ctx.fillRect((marks[i][0] + 1) * scale, marks[i][1] * scale, scale, scale);
-          ctx.fillRect(marks[i][0] * scale, (marks[i][1] + 1) * scale, scale, scale);
+          ctx.fillRect(marks[i][0] * scale, marks[i][1] * scale, scale * 2, scale * 2);
         }
       }
       return big;

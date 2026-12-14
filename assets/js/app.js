@@ -397,7 +397,7 @@
     var w = window.innerWidth || 1200;
     var byHeight = Math.floor((h * 0.62) / 20);
     var byWidth = Math.floor((w * 0.72) / 20);
-    return Math.max(6, Math.min(30, Math.min(byHeight, byWidth)));
+    return Math.max(6, Math.min(22, Math.min(byHeight, byWidth)));
   }
 
   function openZoom(seat) {

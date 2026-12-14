@@ -392,15 +392,15 @@ input[type="range"]:focus-visible { outline: 2px solid var(--gold-2); outline-of
   box-shadow: inset 0 0 0 3px #0a0812, 0 0 60px rgba(201, 162, 39, .12);
 }
 .zoom-portrait canvas { display: block; image-rendering: pixelated; max-width: 100%; height: auto; }
-.zoom-info { min-width: 0; max-width: 34ch; }
-.zoom-seat { font-family: var(--px); font-size: 10px; color: var(--ink-faint); display: block; margin-bottom: 10px; }
-.zoom-info h2 { font-size: clamp(13px, 1.6vw, 22px); line-height: 1.6; margin-bottom: 16px; }
+.zoom-info { min-width: 0; max-width: 40ch; }
+.zoom-seat { font-family: var(--px); font-size: 11px; color: var(--ink-faint); display: block; margin-bottom: 12px; }
+.zoom-info h2 { font-size: clamp(15px, 1.6vw + 6px, 30px); line-height: 1.55; margin-bottom: 18px; }
 .zoom-attrs {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 6px 16px;
   margin: 0;
-  font-size: clamp(13px, 1vw + 8px, 17px);
+  font-size: clamp(14px, 0.9vw + 9px, 21px);
 }
 .zoom-attrs dt { color: var(--ink-faint); }
 .zoom-attrs dd { margin: 0; color: var(--ink); }

@@ -181,6 +181,12 @@ assets/js/app.js      logika všech tří obrazovek
 **Veškerý pixelart je nakreslený kódem** — sprity jsou mřížky znaků, ikony se
 rasterizují primitivy. Žádné stažené obrázky, žádná licenční rizika, funguje offline.
 
+**Portrét se skládá z vrstev a má ukazovat stav i postavení.** Na výběr je
+12 účesů a 8 oblečení podle třídy — od mikiny se záplatou po oblek se zlatou
+kravatou. Bohatství přidá zlaté brýle a řetěz, zdravotní stav hůl, naslouchátko,
+stíny pod očima nebo náplast, krása úsměv, náušnice a jiskřičky. Vousy, barva
+očí i obočí jsou losované zvlášť. Etnicitu portrét záměrně neznázorňuje.
+
 ### Volitelné parametry v adrese
 
 | Parametr | Význam |

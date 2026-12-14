@@ -108,6 +108,11 @@ všechny stejně, a rozdíly jdou za startem. Co by se dalo změnit, je otázka 
 
 - **Pixelart kreslený kódem** — sprity jako textové mřížky, kreslené na `<canvas>`
   bez vyhlazování. Žádné stažené obrázky, žádná licenční rizika.
+- **Portrét 20×20** z vrstev: hlava, 12 účesů, obličej (oči, obočí, pusa),
+  vousy, brýle, 8 oblečení podle třídy, doplňky podle bohatství (zlaté brýle,
+  řetěz, záplata) a podle zdraví (hůl, naslouchátko, stíny pod očima, náplast).
+  Krása přidá úsměv, náušnice a jiskřičky. Stav a postavení mají být vidět
+  na první pohled; etnicitu portrét neznázorňuje.
 - **Dvě zobrazení:** *Tabule* (široká mřížka, velké QR kódy, tabulka) a *Narození*
   (jeden sloupec, větší písmo i ovládací prvky, seznam místo tabulky).
   Přepíná se samo podle šířky a dá se vynutit tlačítky nahoře.
