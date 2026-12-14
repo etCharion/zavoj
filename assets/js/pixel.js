@@ -515,7 +515,7 @@
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(c, 0, 0, 20 * scale, 20 * scale);
       /* jiskřičky pro nadprůměrnou krásu */
-      if (look.sparkle) {
+      if (look.sparkle && scale >= 5) {
         var marks = [[2, 2], [17, 3], [16, 15]];
         ctx.fillStyle = '#ffe9a3';
         for (var i = 0; i < Math.min(marks.length, look.sparkle + 1); i++) {

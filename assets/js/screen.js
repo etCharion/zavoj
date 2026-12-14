@@ -66,7 +66,7 @@
       state.choices = s.choices || state.choices;
       state.seed = s.seed;
       state.n = s.n || 15;
-      state.baseUrl = s.baseUrl || '';
+      state.baseUrl = normalizeBase(s.baseUrl || '');
       state.revealed = s.revealed || 0;
       state.sound = !!s.sound;
       state.stage = STAGES.indexOf(s.stage) > 0 ? s.stage : 'ustava';
@@ -344,6 +344,7 @@
 
   function renderQr() {
     if (!state.seed) return;
+    if (state.baseUrl) state.baseUrl = normalizeBase(state.baseUrl);
     var input = $('#base-url');
     if (input.value !== state.baseUrl) input.value = state.baseUrl || '';
     var grid = $('#qr-grid');
@@ -403,7 +404,7 @@
         renderQr();
         return;
       }
-      state.baseUrl = location.origin + location.pathname;
+      state.baseUrl = normalizeBase(location.origin + location.pathname);
       $('#base-url').value = state.baseUrl;
       beep(700, .08);
       renderQr();

@@ -63,6 +63,12 @@ python -m http.server 8000
 Otevřít `index.html` dvojklikem jde také (pro přípravu a zkoušení), ale QR kódy
 budou odkazovat na soubor, který telefon nepřečte — potřebují veřejnou adresu.
 
+### Po aktualizaci dejte Ctrl+F5
+
+Prohlížeč si drží staré soubory. Po nahrání nové verze na GitHub udělejte
+**tvrdé obnovení** (`Ctrl+F5`, na Macu `Cmd+Shift+R`). Jinak se může stát, že
+projektor běží ještě na staré verzi skriptu — a QR kódy pak nesedí s telefonem.
+
 ---
 
 ## Jak to použít v hodině

@@ -222,8 +222,8 @@ a { color: var(--gold-2); }
   100% { opacity: 1; transform: none }
 }
 @keyframes flash {
-  0% { background-color: rgba(232, 201, 106, .85) }
-  100% { background-color: transparent }
+  0% { background-color: rgba(232, 201, 106, .38); box-shadow: inset 3px 0 0 var(--gold) }
+  100% { background-color: transparent; box-shadow: inset 3px 0 0 transparent }
 }
 @keyframes shake {
   0%, 100% { transform: translateX(0) }
