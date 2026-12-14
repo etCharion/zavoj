@@ -154,7 +154,6 @@
 
     seats.forEach(function (s) { s.out = Z.outcomes.compute(s, mods); });
     pop.stats = stats(pop);
-    pop.helpers = helpers;
     return pop;
   }
 
@@ -162,42 +161,6 @@
     if (v <= 0) return 0;
     var mag = Math.pow(10, Math.floor(Math.log(v) / Math.LN10) - 1);
     return Math.max(mag, Math.round(v / mag) * mag);
-  }
-
-  /* ---------- co ti pomůže a co tě zdrží ---------- */
-  function helpers(s) {
-    var plus = [], minus = [];
-    var wr = s.opt.wealth.rank, kr = s.opt.klass.rank;
-
-    if (wr >= 5) plus.push('Rodiče mají peníze na doučování, kroužky i školy, které jinde nejsou.');
-    else if (wr >= 4) plus.push('Na kroužky a doučování se nehledí na cenu.');
-    if (wr <= 1) minus.push('Na doučování ani kroužky nejsou peníze. Musíš se učit sám/sama.');
-
-    if (s.attr.edu === 'vs') plus.push('Rodiče vědí, jak vypadá cesta na vysokou. Úkoly i přihlášky řeší s tebou.');
-    if (s.attr.edu === 'zs') minus.push('Doma ti s učením nikdo neporadí. Musíš najít dospělého, který to umí.');
-
-    if (s.attr.family === 'uplna') plus.push('Doma jsou dva dospělí. Když jeden padne, druhý to udrží.');
-    if (s.attr.family === 'rozpadla') minus.push('Rozvod, stěhování, dva domovy. Pozornost dospělých se dělí.');
-    if (s.attr.family === 'jeden') minus.push('Jeden rodič, jeden příjem. Čas ani peníze nejsou nazbyt.');
-
-    if (s.attr.place === 'praha' || s.attr.place === 'velke') plus.push('Ve městě je gymnázium, knihovna, kroužky i lékaři pěšky.');
-    if (s.attr.place === 'vesnice') minus.push('Do školy i k lékaři se jezdí autobusem. Kroužky jsou daleko.');
-
-    if (s.attr.health === 'zdravy') plus.push('Tělo ti slouží. Můžeš sportovat i makat.');
-    if (s.attr.health === 'chronicka') minus.push('Léky, kontroly, denní režim. Nemoc bere čas i energii.');
-    if (s.attr.health === 'omezeni' || s.attr.health === 'tezke') minus.push('Bariéry, které ostatní nevidí, a pomoc, bez které to nejde.');
-
-    if ((s.opt.beauty.rank || 0) >= 3) plus.push('Vzhled ti u pohovorů trochu pomůže. Není to fér, ale je to tak.');
-    if ((s.opt.beauty.rank || 0) <= 1) minus.push('Lidi si tě změří pohledem dřív, než se představíš.');
-
-    if (s.attr.migration === 'imig') minus.push('Někdo se ptá na přízvuk, papíry a „odkud jsi doopravdy“.');
-    if (s.attr.siblings === 'third') minus.push('Domov je plný. Soukromí je vzácné.');
-    if (s.attr.siblings === 'alone') plus.push('Veškerá pozornost i peníze rodiny jdou na tebe.');
-
-    if (!plus.length) plus.push('Zázemí je průměrné. Nic tě netlačí, nic tě nenese.');
-    if (!minus.length) minus.push('Žádná velká překážka — zatím. Život je dlouhý.');
-
-    return { plus: plus.slice(0, 4), minus: minus.slice(0, 4) };
   }
 
   /* ---------- souhrn populace ---------- */
@@ -236,7 +199,6 @@
   Z.life = {
     build: build,
     genOrder: GEN_ORDER,
-    helpers: helpers,
     label: function (s, key) {
       var o = s.opt[key];
       return o ? o.label : '—';

@@ -588,17 +588,15 @@
       var top = floor - tall;
       var body = '#05040a';
       /* hlava a ramena */
-      px(cx, top, body);
-      for (var hx = cx - 1; hx <= cx + 1; hx++) {
-        px(hx, top + 1, body);
-        px(hx, top + 2, body);
+      for (var hy2 = top; hy2 < top + 3; hy2++) {
+        for (var hx = cx - 1; hx <= cx + 1; hx++) px(hx, hy2, body);
       }
       px(cx, top + 3, body);
       /* tělo: ramena, pás, plášť */
       function spreadAt(t01) {
-        if (t01 < 0.2) return 2;
-        if (t01 < 0.55) return 1;
-        return 1 + Math.round((t01 - 0.55) * 7);
+        if (t01 < 0.22) return 3;
+        if (t01 < 0.5) return 2;
+        return 2 + Math.round((t01 - 0.5) * 8);
       }
       for (var yy = top + 4; yy < floor; yy++) {
         var t01b = (yy - top) / tall;

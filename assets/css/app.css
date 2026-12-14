@@ -61,17 +61,18 @@
 main { flex: 1; }
 .screen {
   display: none;
-  max-width: 1280px;
+  max-width: 1520px;
   margin: 0 auto;
-  padding: 28px 20px 64px;
+  padding: 24px 20px 56px;
   animation: pop-in .25s ease-out;
 }
 .screen.is-active { display: block; }
 .screen--narrow { max-width: 820px; }
 
-.screen-head { margin-bottom: 22px; max-width: 78ch; }
+.screen-head { margin-bottom: 18px; max-width: 78ch; }
 .screen-head h2 { margin-bottom: 10px; }
-.screen-head p { color: var(--ink-dim); font-size: 15px; }
+.seal-hint { font-size: 12px; }
+.slot-head h2 { font-size: 11px; color: var(--gold-2); }
 .eyebrow {
   font-family: var(--px);
   font-size: 9px;
@@ -110,7 +111,7 @@ main { flex: 1; }
   text-shadow: 3px 3px 0 #4a1620, 6px 6px 0 rgba(0, 0, 0, .45);
   letter-spacing: 4px;
 }
-.title-hero .lede { font-size: clamp(15px, 1.7vw, 19px); color: var(--ink); max-width: 62ch; }
+.title-hero .lede { font-size: clamp(15px, 1.7vw, 19px); color: var(--ink-dim); max-width: 58ch; }
 .title-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
 .veil-note {
@@ -132,15 +133,15 @@ main { flex: 1; }
   gap: 24px;
   align-items: start;
 }
-.rules { display: grid; gap: 12px; }
+.rules { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); align-content: start; }
 
 .rule {
   border: 2px solid var(--line);
   background: var(--panel);
-  padding: 14px 14px 12px;
+  padding: 10px 12px 10px;
 }
 .rule.is-set { border-color: var(--line-2); }
-.rule-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.rule-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .rule-no {
   font-family: var(--px);
   font-size: 9px;
@@ -150,7 +151,6 @@ main { flex: 1; }
 }
 .rule-head canvas { image-rendering: pixelated; }
 .rule-head h3 { flex: 1; }
-.rule-q { color: var(--ink-dim); font-size: 14px; margin: 0 0 10px 0; }
 .opts { display: grid; gap: 6px; }
 .opt {
   display: grid;
@@ -162,7 +162,7 @@ main { flex: 1; }
   background: #100e1a;
   border: 2px solid #221d33;
   color: var(--ink);
-  padding: 10px 12px;
+  padding: 8px 11px;
   cursor: pointer;
   font: inherit;
   border-radius: 2px;
@@ -396,27 +396,19 @@ table.lives tr:hover td { background: #191426; }
 table.lives td.num { font-family: var(--px); font-size: 9px; color: var(--ink-faint); }
 table.lives canvas { image-rendering: pixelated; display: block; }
 
-.q-list { display: grid; gap: 10px; counter-reset: q; }
-.q-list li {
-  list-style: none;
-  border: 2px solid var(--line);
-  background: var(--panel);
-  padding: 14px 16px 14px 52px;
-  position: relative;
-  color: var(--ink);
-}
-.q-list li::before {
-  counter-increment: q;
-  content: counter(q);
-  position: absolute;
-  left: 14px;
-  top: 12px;
-  font-family: var(--px);
-  font-size: 12px;
-  color: var(--gold);
-}
-.q-list li b { color: var(--gold-2); }
 
+.sources-box summary {
+  font-family: var(--px);
+  font-size: 9px;
+  color: var(--ink-faint);
+  cursor: pointer;
+  list-style: none;
+  padding: 4px 0;
+}
+.sources-box summary::-webkit-details-marker { display: none; }
+.sources-box summary::before { content: '+ '; color: var(--gold); }
+.sources-box[open] summary::before { content: '2 '; }
+.sources-box .sources { margin-top: 10px; }
 .sources { display: grid; gap: 8px; font-size: 13px; }
 .sources div { display: grid; grid-template-columns: 1fr auto; gap: 10px; border-bottom: 1px dotted var(--line); padding-bottom: 6px; }
 .sources span:last-child { color: var(--ink-faint); font-family: var(--px); font-size: 8px; }
@@ -579,17 +571,8 @@ body.student { display: flex; flex-direction: column; }
 .factor .pos { color: var(--ok); }
 .factor .neg { color: var(--bad); }
 
-.plus-minus { display: grid; gap: 10px; margin-top: 16px; }
-.pm { border: 2px solid var(--line); padding: 12px 14px; background: var(--panel); }
-.pm.plus { border-left: 4px solid var(--ok); }
-.pm.minus { border-left: 4px solid var(--bad); }
-.pm h4 { font-size: 8px; color: var(--ink-faint); margin-bottom: 8px; letter-spacing: 1px; }
-.pm ul { margin: 0; padding-left: 16px; font-size: 13.5px; color: var(--ink-dim); }
-.pm li { margin-bottom: 4px; }
-.pm li:last-child { margin-bottom: 0; }
 
 .st-footer { margin-top: 28px; display: grid; gap: 10px; }
-.st-footer .tiny { font-size: 12px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
 
 .again { display: flex; gap: 10px; margin-top: 12px; }
 

@@ -13,6 +13,8 @@ který běží na GitHub Pages.
 **→ `index.html`** je obrazovka pro učitele a projektor. **→ `student.html`**
 otevírají studenti na telefonu přes QR kód.
 
+![Titulní obrazovka](docs/nahled-titul.png)
+
 ![Tabule po narození](docs/nahled-tabule.png)
 
 ---
@@ -24,11 +26,11 @@ otevírají studenti na telefonu přes QR kód.
 | **01 Ústava** | vyjedná 7 pravidel (zdravotnictví, školství, daně, sociální síť, migrace, antidiskriminace, dědictví) | ukazuje, jak se volby projeví na nerovnosti, solidaritě, otevřenosti a mobilitě |
 | **02 Porod** | každý si naskenuje jeden z 15 QR kódů | přidělí konkrétní život podle reálných šancí |
 | **03 Tabule** | hádá, kdo je kdo, učitel odhaluje | postupně odkrývá portréty a startovní pozice |
-| **04 Rozprava** | „Změnili byste teď pravidla?“ | srovná nejlepší a nejhorší start, souhrnné statistiky, otázky, zdroje, CSV |
+| **04 Rozprava** | „Změnili byste teď pravidla?“ | srovná nejlepší a nejhorší start, statistiky, zdroje, CSV |
 
 Jádro experimentu: pravidla se schvalují **před** losem, ale jejich dopady se
-ukážou **po** něm. Aplikace to říká nahlas — u každého čísla je vidět, které
-pravidlo se na něm podepsalo.
+ukážou **po** něm. Páčky profilu společnosti reagují na každou volbu hned;
+na kartě studenta je u každého čísla rozkliknuté „proč“.
 
 ---
 
@@ -85,7 +87,7 @@ Podrobný scénář na 45 i 90 minut je v **[PRUVODCE.md](PRUVODCE.md)**. Zkrác
 
    <img src="docs/nahled-karta.png" alt="Karta života na telefonu" width="360">
 6. **POKRAČOVAT NA TABULI** → odhalujte po jednom a nechte třídu hádat.
-7. **NA ROZPRAVU** → dva nejrůznější lidé vedle sebe, statistiky, otázky.
+7. **NA ROZPRAVU** → dva nejrůznější lidé vedle sebe a statistiky.
 
 **Co se obvykle stane:** dokud studenti nevědí, kým budou, volí silnou sociální
 síť a bezplatné školství. Po losu začnou obhajovat svoje místo. Přesně to je

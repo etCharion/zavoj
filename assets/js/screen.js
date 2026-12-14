@@ -114,7 +114,7 @@
       b.classList.toggle('is-active', b.dataset.go === stage);
       b.classList.toggle('is-done', idx < cur);
     });
-    $('#brand-sub').textContent = stage === 'title' ? 'simulace společnosti' : urlCode();
+    $('#brand-sub').textContent = stage === 'title' ? '' : urlCode();
     document.body.classList.toggle('no-scan', stage === 'porod');
     if (stage === 'porod') renderQr();
     if (stage === 'tabule') renderBoard();
@@ -142,10 +142,6 @@
       setTimeout(function () { requestAnimationFrame(frame); }, 90);
     }
     requestAnimationFrame(frame);
-    var veil = Z.pixel.icon('veil', '#6b4b8c', '#4a3363', 3);
-    $('#veil-ico').replaceWith(veil);
-    veil.id = 'veil-ico';
-
     $('#start-btn').addEventListener('click', function () {
       beep(660, .09);
       try { localStorage.removeItem(KEY); } catch (e) {}
@@ -169,7 +165,6 @@
             '<span data-icon="' + r.icon + '"></span>' +
             '<h3>' + r.name + '</h3>' +
           '</div>' +
-          '<p class="rule-q">' + r.q + '</p>' +
           '<div class="opts">' +
             r.options.map(function (o, j) {
               return '<button class="opt" data-rule="' + r.id + '" data-opt="' + j + '" type="button">' +
@@ -251,9 +246,7 @@
     });
 
     $('#seal-btn').disabled = !full;
-    $('#seal-hint').textContent = full
-      ? 'Pravidla jsou uzavřená. Teď se rodí populace.'
-      : 'Vyberte všech 7 pravidel (' + filled + '/7).';
+    $('#seal-hint').textContent = full ? '' : filled + ' / 7';
     state.constCode = full ? state.choices.join('') : '';
   }
 
@@ -543,11 +536,10 @@
 
     /* statistiky */
     var stats = [
-      ['PRŮMĚRNÁ ŠANCE NA VŠ', Math.round(st.uniAvg * 100) + ' %', 'v této populaci · v ČR dnes ' + Math.round(Z.outcomes.UNI_BASE * 100) + ' %'],
-      ['NEJVYŠŠÍ ŠANCE NA VŠ', Math.round(st.uniMax * 100) + ' %', 'nejlepší start'],
-      ['NEJNIŽŠÍ ŠANCE NA VŠ', Math.round(st.uniMin * 100) + ' %', 'nejhorší start'],
-      ['NEJVYŠŠÍ RIZIKO CHUDOBY', Math.round(Math.max.apply(null, pop.seats.map(function (x) { return x.out.pov; })) * 100) + ' %', 'nejohroženější místo · průměr ' + Math.round(st.povAvg * 100) + ' %'],
-      ['PRŮMĚRNÉ DOŽITÍ', Math.round(st.lifeAvg) + ' let', 'od ' + Math.round(st.lifeMin) + ' do ' + Math.round(st.lifeMax) + ' let']
+      ['PRŮMĚR VŠ', Math.round(st.uniAvg * 100) + ' %', 'tato populace · ČR ' + Math.round(Z.outcomes.UNI_BASE * 100) + ' %'],
+      ['ROZPĚTÍ VŠ', Math.round(st.uniMin * 100) + '–' + Math.round(st.uniMax * 100) + ' %', 'nejhorší a nejlepší start'],
+      ['RIZIKO CHUDOBY', Math.round(st.povAvg * 100) + ' %', 'průměr · max ' + Math.round(Math.max.apply(null, pop.seats.map(function (x) { return x.out.pov; })) * 100) + ' %'],
+      ['DOŽITÍ', Math.round(st.lifeAvg) + ' let', 'od ' + Math.round(st.lifeMin) + ' do ' + Math.round(st.lifeMax) + ' let']
     ];
     $('#stats').innerHTML = stats.map(function (s) {
       return '<div class="stat"><span class="k">' + s[0] + '</span><div class="v">' + s[1] + '</div><div class="s">' + s[2] + '</div></div>';
@@ -563,9 +555,7 @@
         '<h3>DVA LIDÉ, STEJNÁ ZEMĚ, STEJNÁ PRAVIDLA</h3>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px" id="contrast-cards"></div>' +
         '<p style="margin-top:14px;color:var(--ink-dim);font-size:14px">' +
-          'Rozdíl v šanci vystudovat vysokou školu: <b class="gold">' + dUni + ' procentních bodů</b>. ' +
-          'Rozdíl v očekávaném věku dožití: <b class="gold">' + dLife + ' let</b>. ' +
-          'Ani jeden z nich si to nevybral.' +
+          'Rozdíl: <b class="gold">' + dUni + ' b.</b> v šanci na VŠ · <b class="gold">' + dLife + ' let</b> v dožití' +
         '</p>' +
       '</div>';
     var cc = $('#contrast-cards');
@@ -619,16 +609,6 @@
       td.appendChild(Z.pixel.portrait(s.look, 2));
     });
 
-    /* otázky */
-    var worstChoice = pickExtreme(pop);
-    $('#questions').innerHTML = [
-      'Kdo z vás by teď chtěl změnit některé pravidlo? <b>Které</b> a co přesně vás k tomu vede?',
-      'Vaše ústava zvolila: <b>' + (worstChoice ? worstChoice.label : '—') + '</b>. Kdo z patnácti z toho měl největší užitek a kdo nejmenší?',
-      'Najděte na tabuli dva lidi s největším rozdílem. Co z toho rozdílu je náhoda a co jsou pravidla, která jste schválili?',
-      'Rawlsův test: přijal by vaše pravidla i ten, kdo dopadl nejhůř? Co byste mu museli slíbit, abyste to mohli říct?',
-      'Kde dnes v Česku vidíte největší nerovnost startu? Co z toho jde změnit pravidly a co ne?'
-    ].map(function (q) { return '<li>' + q + '</li>'; }).join('');
-
     /* zdroje */
     $('#sources').innerHTML = Z.sources.map(function (s) {
       return '<div><span><b>' + s.t + '</b> — ' + s.d + '</span><span>' + s.u + '</span></div>';
@@ -636,25 +616,8 @@
     $('#version').textContent = 'ZÁVOJ v' + Z.version + ' · populace ' + urlCode();
     hydrateIcons($('#s-rozprava'));
 
-    $$('#s-rozprava .btn').forEach(function (b) { b.dataset.hydrated = '1'; });
     $('#export-csv').onclick = exportCsv;
     $('#new-game').onclick = function () { location.href = location.pathname; };
-  }
-
-  function pickExtreme(pop) {
-    /* pravidlo, které nejvíc posunulo profil společnosti */
-    var meters = Z.const.meters(pop.constCode);
-    var biggest = null;
-    Z.meterDefs.forEach(function (md) {
-      var dev = Math.abs(meters[md.id] - 50);
-      if (!biggest || dev > biggest.dev) biggest = { dev: dev, id: md.id };
-    });
-    if (!biggest || biggest.dev < 4) return null;
-    var map = { ineq: 'taxes', solid: 'welfare', open: 'migration', mob: 'education' };
-    var ridx = Z.const.rules.map(function (r) { return r.id; }).indexOf(map[biggest.id]);
-    if (ridx < 0) return null;
-    var choice = pop.choices && pop.choices[ridx];
-    return choice ? { label: Z.const.rules[ridx].name + ' — ' + choice.label } : null;
   }
 
   function exportCsv() {

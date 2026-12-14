@@ -8,23 +8,22 @@
   var RULES = [
     {
       id: 'health', name: 'Zdravotnictví', icon: 'heart',
-      q: 'Kdo platí lékaře a nemocnice?',
       options: [
         {
           id: 'public', label: 'Veřejné pro všechny',
-          note: 'Každý má nárok na péči, platí se z daní a z pojištění.',
+          note: 'platí se z daní',
           meters: { ineq: -8, solid: 20, open: 0, mob: 8 },
           fx: { lifeAll: 1.2, lifeSick: 3.2, povSick: -0.30 }
         },
         {
           id: 'mixed', label: 'Základ zdarma, zbytek za peníze',
-          note: 'Základní péče pro všechny, nadstandard a čekačky za peníze.',
+          note: 'nadstandard a čekačky za peníze',
           meters: { ineq: 2, solid: 6, open: 0, mob: 0 },
           fx: { lifeAll: 0.2, lifeSick: 0.6, povSick: 0 }
         },
         {
           id: 'private', label: 'Soukromé pojištění',
-          note: 'Kdo si platí, je léčen. Ostatní čekají nebo nejsou.',
+          note: 'kdo si neplatí, nedostane',
           meters: { ineq: 10, solid: -18, open: 0, mob: -6 },
           fx: { lifeAll: -0.5, lifeSick: -3.4, povSick: 0.55 }
         }
@@ -32,23 +31,22 @@
     },
     {
       id: 'education', name: 'Školství', icon: 'edu',
-      q: 'Kolik stojí vzdělání?',
       options: [
         {
           id: 'free', label: 'Bezplatné včetně vysoké školy',
-          note: 'Škola je zdarma od školky po titul.',
+          note: 'od školky po titul',
           meters: { ineq: -8, solid: 8, open: 2, mob: 20 },
           fx: { eduLow: 0.45, eduAll: 0.10 }
         },
         {
           id: 'tuition', label: 'Vysoká škola se školným',
-          note: 'Do maturity zdarma, za titul se platí.',
+          note: 'za titul se platí',
           meters: { ineq: 6, solid: -4, open: 0, mob: -8 },
           fx: { eduLow: -0.55, eduAll: -0.10 }
         },
         {
           id: 'private', label: 'Převážně soukromé školy',
-          note: 'Vzdělání je zboží, které si rodiče kupují.',
+          note: 'vzdělání si kupují rodiče',
           meters: { ineq: 12, solid: -8, open: 2, mob: -18 },
           fx: { eduLow: -0.90, eduAll: -0.25 }
         }
@@ -56,23 +54,22 @@
     },
     {
       id: 'taxes', name: 'Daně', icon: 'coin',
-      q: 'Jak se platí daně?',
       options: [
         {
           id: 'progressive', label: 'Progresivní',
-          note: 'Kdo vydělává víc, platí vyšší procento.',
+          note: 'víc vyděláš, víc platíš',
           meters: { ineq: -16, solid: 10, open: -2, mob: 6 },
           fx: { povAll: -0.35 }
         },
         {
           id: 'flat', label: 'Rovná daň',
-          note: 'Všichni platí stejné procento.',
+          note: 'stejné procento pro všechny',
           meters: { ineq: 4, solid: -2, open: 0, mob: 0 },
           fx: {}
         },
         {
           id: 'minimal', label: 'Minimální daně',
-          note: 'Stát bere co nejméně, ať si každý poradí sám.',
+          note: 'stát bere co nejmíň',
           meters: { ineq: 14, solid: -12, open: 4, mob: -4 },
           fx: { povAll: 0.42 }
         }
@@ -80,23 +77,22 @@
     },
     {
       id: 'welfare', name: 'Sociální síť', icon: 'shield',
-      q: 'Co se stane, když někdo spadne?',
       options: [
         {
           id: 'strong', label: 'Silná síť',
-          note: 'Podpora v nezaměstnanosti, dávky, dostupné bydlení.',
+          note: 'dávky, bydlení, podpora',
           meters: { ineq: -14, solid: 18, open: 2, mob: 8 },
           fx: { povAll: -0.55, lifeAll: 0.6 }
         },
         {
           id: 'basic', label: 'Základní',
-          note: 'Jen to nejnutnější, aby lidé neskončili na ulici.',
+          note: 'jen to nejnutnější',
           meters: { ineq: 0, solid: 4, open: 0, mob: 0 },
           fx: { povAll: -0.10 }
         },
         {
           id: 'minimal', label: 'Minimální',
-          note: 'Každý si za svůj život odpovídá sám.',
+          note: 'každý si odpovídá sám',
           meters: { ineq: 12, solid: -16, open: 0, mob: -6 },
           fx: { povAll: 0.50, lifeAll: -0.6 }
         }
@@ -104,23 +100,22 @@
     },
     {
       id: 'migration', name: 'Migrace', icon: 'passport',
-      q: 'Kdo se smí narodit mezi námi?',
       options: [
         {
           id: 'open', label: 'Otevřená',
-          note: 'Kdo chce žít tady, může. Přibývají děti z celého světa.',
+          note: 'kdo chce, může',
           meters: { ineq: 0, solid: 4, open: 22, mob: 4 },
           fx: { migMul: 1.6, openFx: 1 }
         },
         {
           id: 'regulated', label: 'Regulovaná',
-          note: 'Vízový systém, kvóty, integrační programy.',
+          note: 'víza a kvóty',
           meters: { ineq: 0, solid: 0, open: 0, mob: 0 },
           fx: { migMul: 1.0 }
         },
         {
           id: 'restrictive', label: 'Restriktivní',
-          note: 'Hranice se uzavírají, cizinců ubývá.',
+          note: 'hranice se zavírají',
           meters: { ineq: 2, solid: -4, open: -18, mob: -2 },
           fx: { migMul: 0.45 }
         }
@@ -128,23 +123,22 @@
     },
     {
       id: 'anti', name: 'Antidiskriminace', icon: 'scale',
-      q: 'Chrání zákon lidi, které společnost odsouvá?',
       options: [
         {
           id: 'strong', label: 'Ústavní ochrana',
-          note: 'Zákon zakazuje diskriminaci a stát ji i vymáhá.',
+          note: 'zákon zakazuje a vymáhá',
           meters: { ineq: -6, solid: 6, open: 4, mob: 14 },
           fx: { disc: 0.55 }
         },
         {
           id: 'declaration', label: 'Jen prohlášení',
-          note: 'Právo to říká, ale nikdo to nekontroluje.',
+          note: 'právo říká, nikdo nekontroluje',
           meters: { ineq: 0, solid: 0, open: 0, mob: 0 },
           fx: { disc: 1.0 }
         },
         {
           id: 'none', label: 'Žádná ochrana',
-          note: 'Společnost si sama rozhodne, koho bude brát vážně.',
+          note: 'společnost rozhoduje sama',
           meters: { ineq: 8, solid: -6, open: -10, mob: -8 },
           fx: { disc: 1.35 }
         }
@@ -152,23 +146,22 @@
     },
     {
       id: 'inherit', name: 'Dědictví', icon: 'crown',
-      q: 'Co se stane s majetkem po rodičích?',
       options: [
         {
           id: 'high', label: 'Vysoká dědická daň',
-          note: 'Většina majetku se vrací společnosti.',
+          note: 'většina se vrací společnosti',
           meters: { ineq: -12, solid: 8, open: 0, mob: 6 },
           fx: { inherit: -0.45 }
         },
         {
           id: 'mild', label: 'Mírná',
-          note: 'Malá daň, jinak majetek zůstává v rodině.',
+          note: 'malá daň',
           meters: { ineq: 0, solid: 0, open: 0, mob: 0 },
           fx: { inherit: -0.15 }
         },
         {
           id: 'none', label: 'Bez daně',
-          note: 'Co si kdo vydělal, zůstane jeho dětem.',
+          note: 'majetek zůstává v rodině',
           meters: { ineq: 12, solid: -6, open: 0, mob: -8 },
           fx: { inherit: 0.40 }
         }
@@ -243,9 +236,9 @@
     meters: meters,
     emptyCode: '1111111',
     presets: [
-      { id: 'social', name: 'Sociální stát', code: '0000100', note: 'Veřejné zdravotnictví, bezplatná škola, vysoké daně, silné dávky.' },
-      { id: 'liberal', name: 'Liberální', code: '1111012', note: 'Nízké daně, školné, základní síť, otevřené hranice, bez dědické daně.' },
-      { id: 'conservative', name: 'Konzervativní', code: '1011212', note: 'Základní síť, rovná daň, uzavřené hranice, tradiční řád.' }
+      { id: 'social', name: 'Sociální stát', code: '0000100', note: 'vysoké daně, silný stát' },
+      { id: 'liberal', name: 'Liberální', code: '1111012', note: 'nízké daně, školné, otevřené hranice' },
+      { id: 'conservative', name: 'Konzervativní', code: '1011212', note: 'rovná daň, zavřené hranice' }
     ]
   };
 

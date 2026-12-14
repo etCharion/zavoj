@@ -62,7 +62,7 @@
     var btn = $('#sound-btn');
     btn.addEventListener('click', function () {
       state.sound = !state.sound;
-      btn.textContent = state.sound ? '\u266A ZAP' : '\u266A VYP';
+      btn.textContent = 'ZVUK: ' + (state.sound ? 'ZAP' : 'VYP');
       btn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
       beep(600, 0.09);
     });
@@ -144,8 +144,8 @@
 
   /* ---------- karta života ---------- */
   function moneyLine(s) {
-    return '<br>' + Z.fmt.money(s.money.net) + ' čisté jmění rodičů · ' +
-      Z.fmt.thousands(s.money.inc) + ' Kč měsíčně';
+    return '<small>' + Z.fmt.money(s.money.net) + ' čisté jmění</small>' +
+      '<small>' + Z.fmt.thousands(s.money.inc) + ' Kč / měsíc</small>';
   }
 
   function renderLife() {
@@ -196,13 +196,12 @@
         var body = document.createElement('div');
         var extra = '';
         if (key === 'wealth') extra = moneyLine(s);
-        if (key === 'migration' && s.origin) extra = '<br>' + s.origin.label;
+        if (key === 'migration' && s.origin) extra = '<small>' + s.origin.label + '</small>';
         body.innerHTML =
           '<span class="k">' + attr.name + '</span>' +
           '<span class="v">' + opt.label +
             (maxRank > 0 ? pips(level, maxRank + 1) : '') +
-          '</span>' +
-          '<small>' + opt.desc + extra + '</small>';
+          '</span>' + extra;
         row.appendChild(body);
 
         block.appendChild(row);
@@ -217,22 +216,22 @@
     oHost.innerHTML = '';
     var cards = [
       {
-        k: 'Šance, že vystuduješ vysokou školu',
+        k: 'Šance na VŠ',
         v: Math.round(out.uni * 100) + '&nbsp;%',
-        cmp: 'průměr v této populaci ' + Math.round(pop.stats.uniAvg * 100) + ' % · v ČR dnes ' +
+        cmp: 'průměr ' + Math.round(pop.stats.uniAvg * 100) + ' % · ČR ' +
           Math.round(Z.outcomes.UNI_BASE * 100) + ' %',
         factors: out.uniFactors
       },
       {
-        k: 'Riziko, že budeš žít v chudobě',
+        k: 'Riziko chudoby',
         v: Math.round(out.pov * 100) + '&nbsp;%',
-        cmp: 'průměr v ČR ' + (Z.outcomes.POV_BASE * 100).toFixed(1).replace('.', ',') + ' % · čím nižší, tím líp',
+        cmp: 'ČR ' + (Z.outcomes.POV_BASE * 100).toFixed(1).replace('.', ',') + ' %',
         factors: out.povFactors
       },
       {
-        k: 'Odhadovaný věk dožití',
+        k: 'Věk dožití',
         v: Math.round(out.life) + ' <small>let</small>',
-        cmp: 'průměr v ČR ' + (s.attr.sex === 'm' ? '77,2' : '83,1') + ' let · model, ne předpověď',
+        cmp: 'ČR ' + (s.attr.sex === 'm' ? '77,2' : '83,1') + ' let',
         factors: out.lifeFactors
       }
     ];
@@ -243,7 +242,7 @@
       d.innerHTML =
         '<div class="head"><span class="k">' + c.k + '</span><span class="v">' + c.v + '</span></div>' +
         '<div class="cmp">' + c.cmp + '</div>' +
-        (fac.length ? '<details><summary>proč právě takhle</summary>' +
+        (fac.length ? '<details><summary>proč</summary>' +
           fac.map(function (f) {
             var dp = f.dp;
             var txt, klass;
@@ -258,27 +257,6 @@
           }).join('') + '</details>' : '');
       oHost.appendChild(d);
     });
-
-    /* co pomůže a co zdrží */
-    var h = Z.life.helpers(s);
-    var pm = $('#plusminus');
-    pm.innerHTML = '';
-    var p = document.createElement('div');
-    p.className = 'pm plus';
-    p.innerHTML = '<h4>CO TI BUDE POMÁHAT</h4><ul>' + h.plus.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    var m = document.createElement('div');
-    m.className = 'pm minus';
-    m.innerHTML = '<h4>CO TĚ BUDE ZDRŽOVAT</h4><ul>' + h.minus.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    pm.appendChild(p);
-    pm.appendChild(m);
-
-    /* otázky na míru */
-    $('#q1').textContent = out.uni > 0.5
-      ? 'Tvoje šance na vysokou školu je ' + Math.round(out.uni * 100) + ' %. Co z toho je tvoje zásluha a co je jen los?'
-      : 'Tvoje šance na vysokou školu je ' + Math.round(out.uni * 100) + ' %. Co bys potřeboval/a, aby se vyrovnala ostatním?';
-    $('#q2').textContent = s.opt.wealth.rank >= 4
-      ? 'Narodil/a ses do zázemí, které ti drží záda. Co s tím uděláš, až budeš rozhodovat o druhých?'
-      : 'Kdyby tvoje místo patřilo někomu jinému ve třídě — co bys mu musel/a slíbit, aby ti to nevadilo?';
 
     $('#st-version').textContent = 'ZÁVOJ v' + Z.version + ' · populace ' + pop.seed + '-' + pop.constCode;
   }

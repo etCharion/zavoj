@@ -22,8 +22,8 @@ na konci je to jen generátor náhody.
 - [ ] Vědět, kolik je studentů — pole *Počet míst v semináři* (výchozí 15).
 
 Když se něco pokazí: obnovení stránky (`F5`) nic neztratí, populace je v adrese.
-Když student omylem zavře kartu, pošlete mu odkaz znovu, nebo ať naskenuje
-**NÁHODNÝ ŽIVOT** (dostane jiné, ale platné místo).
+Když student omylem zavře kartu, pošlete mu jeho odkaz znovu; přehrát kartu
+ze začátku jde tlačítkem **ZNOVU**.
 
 ---
 
@@ -59,7 +59,9 @@ Nechte je zapsat si odpověď na papír.
 
 ---
 
-## Otázky do rozpravy (v aplikaci i zde)
+## Otázky do rozpravy
+
+Aplikace je neobsahuje — otázky vedete vy.
 
 1. Kdo by teď chtěl změnit některé pravidlo? **Které** a co vás k tomu vede?
 2. Vaše ústava zvolila určité pravidlo. Kdo z patnácti z něj měl největší užitek

@@ -157,3 +157,14 @@ přepíše základní adresu, pokud nesedí, a promítne QR kódy.
 - žádný server ani databázi (GitHub Pages je statické),
 - žádné realistické fotky — jen pixelart,
 - žádné „správné" odpovědi na konci: aplikace nemá studentům říct, jaká společnost je spravedlivá.
+
+## 11. Zjednodušení po prvním použití
+
+Aplikace je pomůcka do hodiny, ne samostatný výklad — učitel ji uvede sám. Proto z ní zmizelo:
+
+- výklad Rawlse a metodické poznámky (patří do PRUVODCE),
+- otázky k pravidlům i do rozpravy (vede je učitel),
+- opakované popisy u karet, statistik a pravidel,
+- sekce „celá populace" (totéž ukazuje tabule).
+
+Zůstalo: 7 rozhodnutí, QR kódy, losování, karta života, tabule, souhrn a zdroje.
